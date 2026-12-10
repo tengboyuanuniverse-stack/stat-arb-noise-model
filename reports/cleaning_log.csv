@@ -1,0 +1,227 @@
+ticker,check,date,detail,action
+VIX,empty non-trading-day row,2018-01-15,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-02-19,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-03-30,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-05-28,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-07-04,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-09-03,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-11-22,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-12-05,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2018-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-01-21,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-02-18,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-04-19,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-05-27,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-07-04,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-09-02,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-11-28,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2019-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-01-20,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-02-17,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-04-10,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-05-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-07-03,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-09-07,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-11-26,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2020-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-01-18,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-02-15,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-04-02,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-05-31,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-07-05,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-09-06,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-11-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2021-12-24,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2022-01-17,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2022-02-21,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2022-04-15,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2022-12-26,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2023-01-02,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2023-04-07,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2023-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2024-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2024-03-29,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2024-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2025-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2025-04-18,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2025-12-25,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2026-01-01,blank value on a non-trading day,row dropped
+VIX,empty non-trading-day row,2026-04-03,blank value on a non-trading day,row dropped
+VIX,off-calendar date,2022-05-30,"row on a non-consensus day, Close=26.5400",kept; flagged only
+VIX,off-calendar date,2022-06-20,"row on a non-consensus day, Close=31.0300",kept; flagged only
+VIX,off-calendar date,2022-07-04,"row on a non-consensus day, Close=27.5300",kept; flagged only
+VIX,off-calendar date,2022-09-05,"row on a non-consensus day, Close=25.9900",kept; flagged only
+VIX,off-calendar date,2022-11-24,"row on a non-consensus day, Close=20.4200",kept; flagged only
+VIX,off-calendar date,2023-01-16,"row on a non-consensus day, Close=19.4900",kept; flagged only
+VIX,off-calendar date,2023-02-20,"row on a non-consensus day, Close=21.2300",kept; flagged only
+VIX,off-calendar date,2023-05-29,"row on a non-consensus day, Close=17.4600",kept; flagged only
+VIX,off-calendar date,2023-06-19,"row on a non-consensus day, Close=14.1900",kept; flagged only
+VIX,off-calendar date,2023-07-04,"row on a non-consensus day, Close=13.7000",kept; flagged only
+VIX,off-calendar date,2023-09-04,"row on a non-consensus day, Close=13.8200",kept; flagged only
+VIX,off-calendar date,2023-11-23,"row on a non-consensus day, Close=12.8000",kept; flagged only
+VIX,off-calendar date,2024-01-15,"row on a non-consensus day, Close=13.2500",kept; flagged only
+VIX,off-calendar date,2024-02-19,"row on a non-consensus day, Close=14.7100",kept; flagged only
+VIX,off-calendar date,2024-05-27,"row on a non-consensus day, Close=12.3600",kept; flagged only
+VIX,off-calendar date,2024-06-19,"row on a non-consensus day, Close=12.4800",kept; flagged only
+VIX,off-calendar date,2024-07-04,"row on a non-consensus day, Close=12.2600",kept; flagged only
+VIX,off-calendar date,2024-09-02,"row on a non-consensus day, Close=15.5500",kept; flagged only
+VIX,off-calendar date,2024-11-28,"row on a non-consensus day, Close=13.9000",kept; flagged only
+VIX,off-calendar date,2025-01-09,"row on a non-consensus day, Close=18.0700",kept; flagged only
+VIX,off-calendar date,2025-01-20,"row on a non-consensus day, Close=15.8100",kept; flagged only
+VIX,off-calendar date,2025-02-17,"row on a non-consensus day, Close=15.3700",kept; flagged only
+VIX,off-calendar date,2025-05-26,"row on a non-consensus day, Close=20.5700",kept; flagged only
+VIX,off-calendar date,2025-06-19,"row on a non-consensus day, Close=22.1700",kept; flagged only
+VIX,off-calendar date,2025-07-04,"row on a non-consensus day, Close=17.4800",kept; flagged only
+VIX,off-calendar date,2025-09-01,"row on a non-consensus day, Close=16.1200",kept; flagged only
+VIX,off-calendar date,2025-11-27,"row on a non-consensus day, Close=17.2100",kept; flagged only
+VIX,off-calendar date,2026-01-19,"row on a non-consensus day, Close=18.8400",kept; flagged only
+VIX,off-calendar date,2026-02-16,"row on a non-consensus day, Close=21.2000",kept; flagged only
+VIX,off-calendar date,2026-05-25,"row on a non-consensus day, Close=16.5900",kept; flagged only
+VIX,off-calendar date,2026-06-19,"row on a non-consensus day, Close=16.7800",kept; flagged only
+VIX,off-calendar date,2026-07-03,"row on a non-consensus day, Close=15.8100",kept; flagged only
+VIX,off-calendar date,2026-09-07,"row on a non-consensus day, Close=15.3000",kept; flagged only
+VIX,off-calendar date,2026-11-26,"row on a non-consensus day, Close=26.8000",kept; flagged only
+VIX,jump > 25%,2018-02-02,+28.5% (13.4700 on 2018-02-01 -> 17.3100),flagged; value kept unchanged
+VIX,jump > 25%,2018-02-05,+115.6% (17.3100 on 2018-02-02 -> 37.3200),flagged; value kept unchanged
+VIX,jump > 25%,2018-03-22,+30.7% (17.8600 on 2018-03-21 -> 23.3400),flagged; value kept unchanged
+VIX,jump > 25%,2018-05-29,+28.7% (13.2200 on 2018-05-25 -> 17.0200),flagged; value kept unchanged
+VIX,jump > 25%,2018-06-25,+25.9% (13.7700 on 2018-06-22 -> 17.3300),flagged; value kept unchanged
+VIX,jump > 25%,2018-10-10,+43.9% (15.9500 on 2018-10-09 -> 22.9600),flagged; value kept unchanged
+VIX,jump > 25%,2018-12-04,+26.2% (16.4400 on 2018-12-03 -> 20.7400),flagged; value kept unchanged
+VIX,jump > 25%,2019-05-07,+25.1% (15.4400 on 2019-05-06 -> 19.3200),flagged; value kept unchanged
+VIX,jump > 25%,2019-05-13,+28.1% (16.0400 on 2019-05-10 -> 20.5500),flagged; value kept unchanged
+VIX,jump > 25%,2019-08-05,+39.6% (17.6100 on 2019-08-02 -> 24.5900),flagged; value kept unchanged
+VIX,jump > 25%,2019-08-14,+26.1% (17.5200 on 2019-08-13 -> 22.1000),flagged; value kept unchanged
+VIX,jump > 25%,2020-01-27,+25.2% (14.5600 on 2020-01-24 -> 18.2300),flagged; value kept unchanged
+VIX,jump > 25%,2020-02-24,+46.5% (17.0800 on 2020-02-21 -> 25.0300),flagged; value kept unchanged
+VIX,jump > 25%,2020-02-27,+42.1% (27.5600 on 2020-02-26 -> 39.1600),flagged; value kept unchanged
+VIX,jump > 25%,2020-03-09,+29.9% (41.9400 on 2020-03-06 -> 54.4600),flagged; value kept unchanged
+VIX,jump > 25%,2020-03-12,+40.0% (53.9000 on 2020-03-11 -> 75.4700),flagged; value kept unchanged
+VIX,jump > 25%,2020-03-16,+43.0% (57.8300 on 2020-03-13 -> 82.6900),flagged; value kept unchanged
+VIX,jump > 25%,2020-06-11,+48.0% (27.5700 on 2020-06-10 -> 40.7900),flagged; value kept unchanged
+VIX,jump > 25%,2020-09-03,+26.5% (26.5700 on 2020-09-02 -> 33.6000),flagged; value kept unchanged
+VIX,jump > 25%,2021-01-27,+61.6% (23.0200 on 2021-01-26 -> 37.2100),flagged; value kept unchanged
+VIX,jump > 25%,2021-02-25,+35.4% (21.3400 on 2021-02-24 -> 28.8900),flagged; value kept unchanged
+VIX,jump > 25%,2021-05-12,+26.3% (21.8400 on 2021-05-11 -> 27.5900),flagged; value kept unchanged
+VIX,jump > 25%,2021-11-26,+54.0% (18.5800 on 2021-11-24 -> 28.6200),flagged; value kept unchanged
+VIX,jump > 25%,2024-08-02,+25.8% (18.5900 on 2024-08-01 -> 23.3900),flagged; value kept unchanged
+VIX,jump > 25%,2024-08-05,+64.9% (23.3900 on 2024-08-02 -> 38.5700),flagged; value kept unchanged
+VIX,jump > 25%,2024-08-06,-28.2% (38.5700 on 2024-08-05 -> 27.7100),flagged; value kept unchanged
+VIX,jump > 25%,2024-09-03,+33.2% (15.5500 on 2024-09-02 -> 20.7200),flagged; value kept unchanged
+VIX,jump > 25%,2024-12-18,+74.0% (15.8700 on 2024-12-17 -> 27.6200),flagged; value kept unchanged
+VIX,jump > 25%,2025-04-03,+39.6% (21.5100 on 2025-04-02 -> 30.0200),flagged; value kept unchanged
+VIX,jump > 25%,2025-04-04,+50.9% (30.0200 on 2025-04-03 -> 45.3100),flagged; value kept unchanged
+VIX,jump > 25%,2025-04-09,-35.8% (52.3300 on 2025-04-08 -> 33.6200),flagged; value kept unchanged
+VIX,jump > 25%,2025-10-10,+31.8% (16.4300 on 2025-10-09 -> 21.6600),flagged; value kept unchanged
+VIX,jump > 25%,2026-06-05,+39.7% (15.4000 on 2026-06-04 -> 21.5100),flagged; value kept unchanged
+VIX,jump > 25%,2026-11-05,+69.7% (16.6100 on 2026-11-04 -> 28.1800),flagged; value kept unchanged
+VIX,jump > 25%,2026-11-20,+26.2% (28.4400 on 2026-11-19 -> 35.8900),flagged; value kept unchanged
+VIX,jump > 25%,2026-11-23,-25.8% (35.8900 on 2026-11-20 -> 26.6200),flagged; value kept unchanged
+US10Y,empty non-trading-day row,2018-01-15,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-02-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-03-30,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-05-28,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-09-03,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-11-22,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-12-05,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2018-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-01-21,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-02-18,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-04-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-05-27,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-09-02,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-11-28,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2019-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-01-20,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-02-17,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-04-10,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-05-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-07-03,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-09-07,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-11-26,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2020-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-01-18,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-02-15,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-05-31,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-07-05,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-09-06,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-11-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2021-12-24,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-01-17,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-02-21,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-04-15,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-05-30,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-06-20,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-09-05,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-11-24,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2022-12-26,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-01-02,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-01-16,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-02-20,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-05-29,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-06-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-09-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-11-23,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2023-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-01-15,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-02-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-03-29,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-05-27,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-06-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-09-02,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-11-28,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2024-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-01-20,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-02-17,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-04-18,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-05-26,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-06-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-07-04,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-09-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-11-27,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2025-12-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-01-01,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-01-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-02-16,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-05-25,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-06-19,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-07-03,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-09-07,blank value on a non-trading day,row dropped
+US10Y,empty non-trading-day row,2026-11-26,blank value on a non-trading day,row dropped
+US10Y,missing price,2018-10-08,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2018-11-12,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2019-10-14,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2019-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2020-10-12,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2020-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2021-10-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2021-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2022-10-10,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2022-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2023-10-09,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2024-10-14,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2024-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2025-10-13,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2025-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2026-10-12,Close=NaN,Close set to NaN; row kept
+US10Y,missing price,2026-11-11,Close=NaN,Close set to NaN; row kept
+US10Y,off-calendar date,2021-04-02,"row on a non-consensus day, Close=1.7200",kept; flagged only
+US10Y,off-calendar date,2023-04-07,"row on a non-consensus day, Close=3.3900",kept; flagged only
+US10Y,off-calendar date,2025-01-09,"row on a non-consensus day, Close=4.6800",kept; flagged only
+US10Y,off-calendar date,2026-04-03,"row on a non-consensus day, Close=4.3500",kept; flagged only
+US10Y,jump > 25%,2020-03-09,-27.0% (0.7400 on 2020-03-06 -> 0.5400),flagged; value kept unchanged
+US10Y,jump > 25%,2020-03-10,+40.7% (0.5400 on 2020-03-09 -> 0.7600),flagged; value kept unchanged
+US10Y,jump > 25%,2020-03-17,+39.7% (0.7300 on 2020-03-16 -> 1.0200),flagged; value kept unchanged

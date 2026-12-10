@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Raw price cache from Yahoo Finance: re-downloaded by run_ingest.py
+data/*.csv
+
+# API keys (Tiingo token) — never commit
+.env
