@@ -144,3 +144,23 @@ Each test was checked against a deliberately corrupted database (a deleted
 row, a doubled price, a negative price), and each caught its case. On a
 fresh clone with no `data/market.db`, the tests skip with a message instead
 of failing.
+
+## Limitations
+
+- **Survivorship bias in the universe.** The five single stocks (AAPL,
+  MSFT, AMZN, JPM, XOM) were chosen in 2026 because they are large and
+  liquid now. That matters less for pairs than for trend strategies, but
+  it isn't a neutral sample.
+- **Short history for regime claims.** Eight years hold only a handful of
+  distinct market regimes, so VIX and rate conditioning is a robustness
+  check, not part of the main model (D5).
+- **No market impact.** Costs are 5 bps per side per leg plus 0.5% a year
+  borrow on short legs (D5). Positions are assumed small.
+
+## Next steps
+
+- [ ] Unit tests for the cleaning and alignment logic on small synthetic
+  data, so the logic is tested even on a fresh clone with no data pulled
+  (the current data tests skip there).
+- [ ] Session 3: implement D3–D5 (pair selection, baseline, noise filter)
+  inside the D2 walk-forward.
