@@ -3,8 +3,12 @@
 Statistical-arbitrage research on liquid US ETFs and stocks: estimate fair
 value, measure mispricing, and separate noise from information.
 
-**Status:** sessions 1–2 of the build. Data ingestion and cleaning checks
-only. No storage layer, tests, or modelling yet.
+**Status:** sessions 1–2 of the build. Data ingestion, cleaning checks and
+calendar alignment only. No storage layer, tests, or modelling yet.
+
+Research decisions (calendar alignment, the walk-forward split) are written
+down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
+depends on them runs.
 
 ## Universe
 
@@ -90,3 +94,12 @@ dropped silently.
 - **Large moves in the environment series are normal:** 36 VIX days and 3
   US10Y days (2020, when yields were near 0.5%) moved over 25% in a day. All
   are flagged and kept.
+
+### Alignment (decision D1)
+
+Every series is aligned to the 2,247-day trading calendar. Off-calendar
+values are dropped (34 VIX, 4 US10Y). Trading days without a value stay NaN,
+with no forward- or back-fill: 17 US10Y bond-market holidays, XLC's 116
+days before launch, and 2026-12-09 for both FRED series, whose data ends a
+day earlier. Each of the 173 actions is in
+[`reports/alignment_log.csv`](reports/alignment_log.csv).

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.alignment import align
 from src.cleaning import (CHECK_ORDER, JUMP_THRESHOLD, clean,
                           consensus_calendar, issues_frame)
 from src.data_loader import read_cache
@@ -89,13 +90,40 @@ def main() -> None:
                 lines.append(f"  - {i.date:%Y-%m-%d}: {i.detail}")
         lines.append("")
 
+    # Alignment to the trading calendar (DECISIONS.md, D1) ----------------
+    close, _, align_log = align(results, calendar)
+    lines += [
+        "## Alignment to the trading calendar (decision D1)",
+        "",
+        "Off-calendar values dropped; trading days without a value left as "
+        "NaN (no forward- or back-fill). Every action is in "
+        "`reports/alignment_log.csv`.",
+        "",
+        "| Ticker | Off-calendar values dropped | NaN: before first "
+        "observation | NaN: after last observation | NaN: no value on "
+        "trading day | Usable days |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for t in UNIVERSE:
+        sub = align_log[align_log["ticker"] == t]
+        n = sub["event"].value_counts()
+        lines.append(
+            f"| {t} | {n.get('off-calendar value', 0)} | "
+            f"{n.get('before first observation', 0)} | "
+            f"{n.get('after last observation', 0)} | "
+            f"{n.get('no value on trading day', 0)} | "
+            f"{int(close[t].notna().sum())} of {len(calendar)} |")
+    lines.append("")
+
     text = "\n".join(lines) + "\n"
     print(text)
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / "cleaning_report.md").write_text(text)
     issues_frame(results).to_csv(REPORTS / "cleaning_log.csv", index=False)
+    align_log.to_csv(REPORTS / "alignment_log.csv", index=False)
     print(f"[done] reports/cleaning_report.md + reports/cleaning_log.csv "
-          f"({sum(len(r.issues) for r in results)} logged issues)")
+          f"({sum(len(r.issues) for r in results)} logged issues) + "
+          f"reports/alignment_log.csv ({len(align_log)} logged actions)")
 
 
 if __name__ == "__main__":

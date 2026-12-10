@@ -395,3 +395,35 @@ Rules: missing days are left as gaps (never filled); duplicate rows are dropped 
   - 2026-09-07: blank value on a non-trading day
   - 2026-11-26: blank value on a non-trading day
 
+## Alignment to the trading calendar (decision D1)
+
+Off-calendar values dropped; trading days without a value left as NaN (no forward- or back-fill). Every action is in `reports/alignment_log.csv`.
+
+| Ticker | Off-calendar values dropped | NaN: before first observation | NaN: after last observation | NaN: no value on trading day | Usable days |
+|---|---:|---:|---:|---:|---:|
+| SPY | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| VOO | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| QQQ | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| IWM | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLB | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLC | 0 | 116 | 0 | 0 | 2131 of 2247 |
+| XLE | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLF | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLI | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLK | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLP | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLRE | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLU | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLV | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XLY | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| BND | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| TLT | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| GLD | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| AAPL | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| MSFT | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| AMZN | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| JPM | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| XOM | 0 | 0 | 0 | 0 | 2247 of 2247 |
+| VIX | 34 | 0 | 1 | 0 | 2246 of 2247 |
+| US10Y | 4 | 0 | 1 | 17 | 2229 of 2247 |
+

@@ -74,7 +74,7 @@ class CleanResult:
 def consensus_calendar(frames: dict[str, pd.DataFrame],
                        min_share: float = 0.5) -> pd.DatetimeIndex:
     """Dates on which at least ``min_share`` of the given tickers traded."""
-    counts = pd.Series(0, dtype=int)
+    counts = pd.Series(dtype=float)
     for df in frames.values():
         dates = pd.Index(df.index.unique())
         counts = counts.add(pd.Series(1, index=dates), fill_value=0)
