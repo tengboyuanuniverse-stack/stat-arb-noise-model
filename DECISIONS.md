@@ -34,10 +34,10 @@ Implemented in `src/alignment.py`. Every action is written to
 
 ---
 
-## D2 — Walk-forward split (PROPOSED, not yet confirmed)
+## D2 — Walk-forward split (decided 2026-12-10)
 
-> Status: proposal for review. It becomes binding when this line is changed
-> to "decided <date>". No model is fitted until then.
+> Status: proposed and confirmed on 2026-12-10, before any model was
+> fitted. Binding from that date; changes only via a new dated entry.
 
 **Final holdout:** the last 12 months, **2025-12-10 to 2026-12-09**. It is
 never used for fitting, tuning, threshold choice or feature selection. It's
