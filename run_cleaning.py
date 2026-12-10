@@ -31,10 +31,14 @@ def main() -> None:
         "# Cleaning report",
         "",
         f"Universe: {len(UNIVERSE)} tickers ({len(TRADABLE)} tradable + "
-        f"{len(UNIVERSE) - len(TRADABLE)} environment). Consensus trading "
-        f"calendar: {len(calendar)} days, {calendar[0]:%Y-%m-%d} to "
-        f"{calendar[-1]:%Y-%m-%d} (a day counts if at least half of the "
-        "tradable tickers have a row for it).",
+        f"{len(UNIVERSE) - len(TRADABLE)} environment). Trading calendar: NYSE "
+        f"sessions, {len(calendar)} days, {calendar[0]:%Y-%m-%d} to "
+        f"{calendar[-1]:%Y-%m-%d} (decision D6). Cross-check against the "
+        "data's own consensus (a day at least half the tradables traded): "
+        + ("no disagreements." if not len(prep.consensus_only)
+           and not len(prep.exchange_only) else
+           f"data-only days {[f'{d:%Y-%m-%d}' for d in prep.consensus_only]}, "
+           f"NYSE-only days {[f'{d:%Y-%m-%d}' for d in prep.exchange_only]}."),
         "",
         "Rules: missing days are left as gaps (never filled); duplicate rows "
         "are dropped keeping the first; NaN or non-positive closes on trading "

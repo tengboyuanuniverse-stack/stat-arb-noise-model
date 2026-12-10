@@ -2,9 +2,9 @@
 
 Checks, per ticker:
 
-1. **Missing trading days.** The expected calendar is a consensus: a date is
-   a trading day if at least half of the tradable tickers (ETFs and stocks,
-   not ^VIX/^TNX) have a row for it. A ticker is only expected to trade
+1. **Missing trading days.** The expected calendar is passed in: the NYSE
+   session calendar (decision D6; earlier versions used a consensus of the
+   data, kept as ``consensus_calendar`` for cross-checking). A ticker is only expected to trade
    between its own first and last date, so a fund that launched after the
    start date (XLC) is reported as a late start, not as hundreds of gaps.
    *Action: left as a gap. Never forward-filled or interpolated.*
@@ -20,7 +20,7 @@ Checks, per ticker:
    real (March 2020, a VIX spike); deciding that it is an error needs
    evidence, which is a judgement for later, not an automatic fix.
 
-Also logged, not fixed: dates a ticker has that the consensus calendar does
+Also logged, not fixed: dates a ticker has that the trading calendar does
 not (off-calendar rows), which are kept.
 
 Nothing here writes data to disk; ``clean`` returns the cleaned frame and
@@ -133,12 +133,12 @@ def clean(ticker: str, raw: pd.DataFrame, calendar: pd.DatetimeIndex,
     expected = calendar[(calendar >= first) & (calendar <= last)]
     for date in expected.difference(df.index):
         res.issues.append(Issue(ticker, "missing trading day", date,
-                                "no row on a consensus trading day",
+                                "no row on a trading day",
                                 "left as gap (not filled)"))
     extra = df.index.difference(calendar)
     for date in extra:
         res.issues.append(Issue(ticker, "off-calendar date", date,
-                                f"row on a non-consensus day, "
+                                f"row on a non-trading day, "
                                 f"Close={_fmt(df.at[date, 'Close'])}",
                                 "kept; flagged only"))
     if study_start is not None:

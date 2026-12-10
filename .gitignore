@@ -10,6 +10,8 @@ data/*.csv
 data/*.db
 data/*.db-journal
 data/parquet/
+data/ingest_log.csv
+data/.tiingo_requests.json
 
 # API keys (Tiingo token) — never commit
 .env

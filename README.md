@@ -12,19 +12,27 @@ depends on them runs.
 
 ## Universe
 
-25 series, daily from 2018-01-01 (`src/universe.py`):
+150 series, daily from 2018-01-01: 148 tradables (56 ETFs, 92 stocks) plus
+two environment series. The full list is in `src/universe.py`; the
+selection rules are decision D7.
 
-| Group | Tickers | Source |
-|---|---|---|
-| Broad market | SPY, VOO, QQQ, IWM | Tiingo |
-| Sector ETFs | XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY | Tiingo |
-| Bonds / gold | BND, TLT, GLD | Tiingo |
-| Stocks | AAPL, MSFT, AMZN, JPM, XOM | Tiingo |
-| Environment (not traded) | VIX (FRED `VIXCLS`), US10Y (FRED `DGS10`, 10-year Treasury yield, %) | FRED |
+| Group | Count | Examples |
+|---|---:|---|
+| Broad market ETFs | 10 | SPY, VOO, QQQ, IWM, DIA, MDY, IJR, IWD, IWF, RSP |
+| International ETFs | 8 | EFA, EEM, EWJ, EWZ, FXI, EWG, EWU, INDA |
+| Sector ETFs | 11 | XLB … XLY (all eleven SPDR sectors) |
+| Industry ETFs | 13 | SMH, XBI, IBB, KRE, XOP, XRT, XHB, GDX, VNQ, OIH, XME, IYT, KIE |
+| Bond ETFs | 10 | BND, TLT, IEF, SHY, LQD, HYG, TIP, MUB, EMB, BNDX |
+| Commodity ETFs | 4 | GLD, SLV, USO, DBC |
+| Stocks | 92 | Large caps across all eleven sectors, e.g. AAPL, JPM, XOM, JNJ, PG, CAT, NEE |
+| Environment (not traded) | 2 | VIX (FRED `VIXCLS`), US10Y (FRED `DGS10`, 10-year Treasury yield, %) |
 
-Tradables use Tiingo's adjusted close (splits and dividends) and
-split-adjusted volume. The environment series are levels, not prices, and
-have no volume.
+- **One ETF per exposure.** Near-identical funds such as GLD/IAU and
+  BND/AGG are left out, because they'd crowd pair selection with trivial
+  pairs. SPY/VOO is kept on purpose as a negative control (D4).
+- **Adjusted prices.** Tradables use Tiingo's adjusted close (splits and
+  dividends) and split-adjusted volume. The environment series are levels,
+  not prices, and have no volume.
 
 ## Session 1 — ingestion
 
@@ -37,8 +45,23 @@ python run_ingest.py --only SPY VIX  # a subset
 ```
 
 Each series is cached to `data/<TICKER>.csv` (`Date,Close,Volume,Source`)
-exactly as the source returned it, so reruns work offline. A failed download
-never overwrites the cache. Price data isn't committed.
+exactly as the source returned it, so reruns work offline. Price data isn't
+committed. Refreshing is designed around Tiingo's free plan (50 requests an
+hour, 1,000 a day, 1 GB a month):
+
+- **Fresh cache** (already has the last completed NYSE session): no request.
+- **Stale cache:** only the last two weeks are fetched. If they overlap the
+  cache exactly, the new rows are appended. If the overlap differs, a
+  dividend or split has re-based the adjusted history, so the full history
+  is fetched again.
+- **Shared request budget** (`src/rate_limit.py`): 48 an hour and 950 a day,
+  tracked across runs. When the budget is used up, the run waits, or with
+  `--no-wait` it stops and the next run resumes where it left off.
+- Every fetch is recorded in `data/ingest_log.csv`. A failed download never
+  overwrites the cache.
+
+The first full pull of all 150 takes about 3 hours on the free plan. Daily
+refreshes cost one request per stale ticker.
 
 **Tiingo API key.** Tiingo needs a free token
 ([tiingo.com/account/api/token](https://www.tiingo.com/account/api/token)).
@@ -61,7 +84,7 @@ python run_cleaning.py          # reads the cache only; works offline
 
 | Check | How it's handled |
 |---|---|
-| Missing trading days | Left as a gap, never filled. Expected days come from a consensus calendar (a day counts if at least half the tradable tickers traded). |
+| Missing trading days | Left as a gap, never filled. Expected days are NYSE sessions from `exchange_calendars` (D6); the data's own consensus calendar is a cross-check. |
 | Duplicate dates | First row kept, the rest dropped. Every dropped row is logged, including whether its values disagreed. |
 | Missing or non-positive prices on a trading day | Close set to NaN, row kept. |
 | Blank rows on non-trading days | Dropped. FRED lists every weekday and leaves holidays blank. |
@@ -75,12 +98,28 @@ dropped silently.
 
 ### What the checks found
 
-- **All 23 tradables are clean:** no missing days, duplicates, bad prices or
-  25% jumps. XLC starts 2018-06-19, its launch date, and that's noted rather
-  than counted as missing. The consensus calendar (2,247 days) was
-  cross-checked independently: the weekdays with no SPY row match the NYSE
-  holiday schedule each year, including the one-off closures on 2018-12-05
-  and 2025-01-09.
+- **All 148 tradables have complete histories:** no missing trading days,
+  duplicates or bad prices on the NYSE calendar (2,247 sessions), and the
+  data's own consensus calendar agrees on every day. XLC starts
+  2018-06-19, its launch date; that's declared in `LATE_START` rather than
+  counted as missing.
+- **Spin-offs are adjusted.** Tiingo records a spin-off as a split factor
+  on the ex-date. Checked against raw closes: PFE/Viatris 2020-11-17 (raw
+  −3.5%, adjusted +1.8%), MRK/Organon 2021-06-03 (raw −2.6%, adjusted
+  +2.1%), EXC/Constellation 2022-02-02 (raw −25.9%, adjusted +3.9%).
+- **A reused ticker was caught and replaced.** Tiingo now maps `BK` to a
+  TSX fund with 5 rows of data, not BNY Mellon. It was replaced with TRV,
+  and the missing-days test now also checks that each tradable covers
+  the whole calendar, which the inside-gap check couldn't see.
+- **22 tradable moves over 25% in a day, all real and kept.** They are the
+  March 2020 oil crash and rebound (XOP, OIH, USO, SLB, EOG, OXY, MPC,
+  COP, FCX, SPG), USO on 2020-04-21 (the negative-oil-futures week),
+  the 2020-11-09 vaccine rally (VLO, SPG), OXY 2020-06-05, earnings moves
+  (CRM 2020-08, META 2022-02, NFLX 2022-04, INTC 2024-08, ORCL 2025-09),
+  silver's crash on 2026-01-30 (SLV), NVDA 2026-11-23 (+31.5%, the
+  semiconductor ETF rose 15% the same day) and INTC 2026-10-30 (−28.6% on
+  4.4× normal volume). For the 2026 ones, Tiingo's raw fields were checked:
+  no split or dividend, and the raw and adjusted returns match.
 - **Unexpected: FRED's VIX has values on US market holidays from mid-2022
   onwards** (34 days, e.g. Memorial Day, July 4, Thanksgiving). Before that,
   holidays are blank. They're not stale copies: none equals the previous
@@ -118,7 +157,7 @@ then rebuilds everything from scratch (`src/storage.py`):
 | `data/market.db` (SQLite) | `prices_raw` (as pulled), `prices_clean` (after cleaning; primary key `(ticker, date)`), `calendar`, `cleaning_log`, `alignment_log`, `meta` (build time and row counts) |
 | `data/parquet/close.parquet`, `volume.parquet` | The aligned panel (decision D1): one column per ticker on the trading calendar, NaN where there's no value. Written only if `pyarrow` is installed; `read_close()` falls back to SQLite otherwise. |
 
-Current build: 56,227 raw rows → 56,095 clean rows. The difference is the
+Current build (150 tickers): 337,102 raw rows → 336,970 clean rows. The difference is the
 132 blank FRED holiday rows, each logged.
 
 **Raw data stays local.** `data/` (CSVs, the database, Parquet files) is
@@ -136,21 +175,26 @@ anything that happened without a log entry:
 
 | Test | Checks |
 |---|---|
-| Missing days | The aligned panel is on the trading calendar, and every NaN in it is a logged alignment action. Tradables have no gaps inside their own history. |
+| Missing days | The aligned panel is on the trading calendar, and every NaN in it is a logged alignment action. Gaps inside a tradable's history are allowed only if the cleaning checks logged them (D6). Each tradable covers the full calendar, or starts on its declared launch date. |
 | Duplicates | No duplicate `(ticker, date)` in clean prices or the calendar. Raw duplicates were logged, and raw − clean row counts equal the logged drops. |
 | Price sanity | Closes finite and positive, tradable volumes present and non-negative, environment series have no volume, and every one-day move over 25% was flagged. |
 
 Each test was checked against a deliberately corrupted database (a deleted
-row, a doubled price, a negative price), and each caught its case. On a
+row, a doubled price, a negative price, a history cut to 5 rows), and each
+caught its case. On a
 fresh clone with no `data/market.db`, the tests skip with a message instead
 of failing.
 
 ## Limitations
 
-- **Survivorship bias in the universe.** The five single stocks (AAPL,
-  MSFT, AMZN, JPM, XOM) were chosen in 2026 because they are large and
-  liquid now. That matters less for pairs than for trend strategies, but
-  it isn't a neutral sample.
+- **Survivorship bias in the universe.** All 92 stocks (and the ETFs) were
+  chosen in 2026 knowing which are large and liquid now. Without
+  point-in-time index membership data this can't be fixed, only stated. It
+  matters less for pairs than for trend strategies, but at 150 names it is
+  a real bias, not a footnote.
+- **Excluded spin-off and ticker-change names** (GE, MMM, RTX, T, DD, DOW,
+  IBM, LIN). Leaving them out avoids hard-to-verify adjusted histories, but
+  it is also a selection choice (D7).
 - **Short history for regime claims.** Eight years hold only a handful of
   distinct market regimes, so VIX and rate conditioning is a robustness
   check, not part of the main model (D5).

@@ -1,4 +1,26 @@
 ticker,check,date,detail,action
+XOP,jump > 25%,2020-03-09,-36.9% (43.8634 on 2020-03-06 -> 27.6907),flagged; value kept unchanged
+OIH,jump > 25%,2020-03-09,-32.2% (135.1838 on 2020-03-06 -> 91.5939),flagged; value kept unchanged
+SLV,jump > 25%,2026-01-30,-28.5% (105.5700 on 2026-01-29 -> 75.4400),flagged; value kept unchanged
+USO,jump > 25%,2020-03-09,-25.3% (69.8400 on 2020-03-06 -> 52.1600),flagged; value kept unchanged
+USO,jump > 25%,2020-04-21,-25.1% (30.0000 on 2020-04-20 -> 22.4800),flagged; value kept unchanged
+META,jump > 25%,2022-02-03,-26.4% (319.9995 on 2022-02-02 -> 235.5513),flagged; value kept unchanged
+NVDA,jump > 25%,2026-11-23,+31.5% (125.3235 on 2026-11-20 -> 164.7785),flagged; value kept unchanged
+ORCL,jump > 25%,2025-09-10,+35.9% (237.9389 on 2025-09-09 -> 323.4752),flagged; value kept unchanged
+INTC,jump > 25%,2024-08-02,-26.1% (28.8600 on 2024-08-01 -> 21.3395),flagged; value kept unchanged
+INTC,jump > 25%,2026-10-30,-28.6% (92.0700 on 2026-10-29 -> 65.7600),flagged; value kept unchanged
+CRM,jump > 25%,2020-08-26,+26.0% (211.9318 on 2020-08-25 -> 267.1292),flagged; value kept unchanged
+NFLX,jump > 25%,2022-04-20,-35.1% (34.8610 on 2022-04-19 -> 22.6190),flagged; value kept unchanged
+COP,jump > 25%,2020-03-24,+25.2% (19.2832 on 2020-03-23 -> 24.1452),flagged; value kept unchanged
+SLB,jump > 25%,2020-03-09,-27.4% (20.5550 on 2020-03-06 -> 14.9185),flagged; value kept unchanged
+EOG,jump > 25%,2020-03-09,-32.0% (40.9677 on 2020-03-06 -> 27.8550),flagged; value kept unchanged
+OXY,jump > 25%,2020-03-09,-50.5% (23.4346 on 2020-03-06 -> 11.6039),flagged; value kept unchanged
+OXY,jump > 25%,2020-06-05,+33.7% (14.4237 on 2020-06-04 -> 19.2841),flagged; value kept unchanged
+VLO,jump > 25%,2020-11-09,+31.2% (30.6047 on 2020-11-06 -> 40.1542),flagged; value kept unchanged
+MPC,jump > 25%,2020-03-12,-27.0% (25.8767 on 2020-03-11 -> 18.8877),flagged; value kept unchanged
+FCX,jump > 25%,2020-03-24,+29.7% (5.0289 on 2020-03-23 -> 6.5216),flagged; value kept unchanged
+SPG,jump > 25%,2020-03-16,-26.7% (62.9848 on 2020-03-13 -> 46.1599),flagged; value kept unchanged
+SPG,jump > 25%,2020-11-09,+27.9% (45.1496 on 2020-11-06 -> 57.7325),flagged; value kept unchanged
 VIX,empty non-trading-day row,2018-01-15,blank value on a non-trading day,row dropped
 VIX,empty non-trading-day row,2018-02-19,blank value on a non-trading day,row dropped
 VIX,empty non-trading-day row,2018-03-30,blank value on a non-trading day,row dropped
@@ -50,40 +72,40 @@ VIX,empty non-trading-day row,2025-04-18,blank value on a non-trading day,row dr
 VIX,empty non-trading-day row,2025-12-25,blank value on a non-trading day,row dropped
 VIX,empty non-trading-day row,2026-01-01,blank value on a non-trading day,row dropped
 VIX,empty non-trading-day row,2026-04-03,blank value on a non-trading day,row dropped
-VIX,off-calendar date,2022-05-30,"row on a non-consensus day, Close=26.5400",kept; flagged only
-VIX,off-calendar date,2022-06-20,"row on a non-consensus day, Close=31.0300",kept; flagged only
-VIX,off-calendar date,2022-07-04,"row on a non-consensus day, Close=27.5300",kept; flagged only
-VIX,off-calendar date,2022-09-05,"row on a non-consensus day, Close=25.9900",kept; flagged only
-VIX,off-calendar date,2022-11-24,"row on a non-consensus day, Close=20.4200",kept; flagged only
-VIX,off-calendar date,2023-01-16,"row on a non-consensus day, Close=19.4900",kept; flagged only
-VIX,off-calendar date,2023-02-20,"row on a non-consensus day, Close=21.2300",kept; flagged only
-VIX,off-calendar date,2023-05-29,"row on a non-consensus day, Close=17.4600",kept; flagged only
-VIX,off-calendar date,2023-06-19,"row on a non-consensus day, Close=14.1900",kept; flagged only
-VIX,off-calendar date,2023-07-04,"row on a non-consensus day, Close=13.7000",kept; flagged only
-VIX,off-calendar date,2023-09-04,"row on a non-consensus day, Close=13.8200",kept; flagged only
-VIX,off-calendar date,2023-11-23,"row on a non-consensus day, Close=12.8000",kept; flagged only
-VIX,off-calendar date,2024-01-15,"row on a non-consensus day, Close=13.2500",kept; flagged only
-VIX,off-calendar date,2024-02-19,"row on a non-consensus day, Close=14.7100",kept; flagged only
-VIX,off-calendar date,2024-05-27,"row on a non-consensus day, Close=12.3600",kept; flagged only
-VIX,off-calendar date,2024-06-19,"row on a non-consensus day, Close=12.4800",kept; flagged only
-VIX,off-calendar date,2024-07-04,"row on a non-consensus day, Close=12.2600",kept; flagged only
-VIX,off-calendar date,2024-09-02,"row on a non-consensus day, Close=15.5500",kept; flagged only
-VIX,off-calendar date,2024-11-28,"row on a non-consensus day, Close=13.9000",kept; flagged only
-VIX,off-calendar date,2025-01-09,"row on a non-consensus day, Close=18.0700",kept; flagged only
-VIX,off-calendar date,2025-01-20,"row on a non-consensus day, Close=15.8100",kept; flagged only
-VIX,off-calendar date,2025-02-17,"row on a non-consensus day, Close=15.3700",kept; flagged only
-VIX,off-calendar date,2025-05-26,"row on a non-consensus day, Close=20.5700",kept; flagged only
-VIX,off-calendar date,2025-06-19,"row on a non-consensus day, Close=22.1700",kept; flagged only
-VIX,off-calendar date,2025-07-04,"row on a non-consensus day, Close=17.4800",kept; flagged only
-VIX,off-calendar date,2025-09-01,"row on a non-consensus day, Close=16.1200",kept; flagged only
-VIX,off-calendar date,2025-11-27,"row on a non-consensus day, Close=17.2100",kept; flagged only
-VIX,off-calendar date,2026-01-19,"row on a non-consensus day, Close=18.8400",kept; flagged only
-VIX,off-calendar date,2026-02-16,"row on a non-consensus day, Close=21.2000",kept; flagged only
-VIX,off-calendar date,2026-05-25,"row on a non-consensus day, Close=16.5900",kept; flagged only
-VIX,off-calendar date,2026-06-19,"row on a non-consensus day, Close=16.7800",kept; flagged only
-VIX,off-calendar date,2026-07-03,"row on a non-consensus day, Close=15.8100",kept; flagged only
-VIX,off-calendar date,2026-09-07,"row on a non-consensus day, Close=15.3000",kept; flagged only
-VIX,off-calendar date,2026-11-26,"row on a non-consensus day, Close=26.8000",kept; flagged only
+VIX,off-calendar date,2022-05-30,"row on a non-trading day, Close=26.5400",kept; flagged only
+VIX,off-calendar date,2022-06-20,"row on a non-trading day, Close=31.0300",kept; flagged only
+VIX,off-calendar date,2022-07-04,"row on a non-trading day, Close=27.5300",kept; flagged only
+VIX,off-calendar date,2022-09-05,"row on a non-trading day, Close=25.9900",kept; flagged only
+VIX,off-calendar date,2022-11-24,"row on a non-trading day, Close=20.4200",kept; flagged only
+VIX,off-calendar date,2023-01-16,"row on a non-trading day, Close=19.4900",kept; flagged only
+VIX,off-calendar date,2023-02-20,"row on a non-trading day, Close=21.2300",kept; flagged only
+VIX,off-calendar date,2023-05-29,"row on a non-trading day, Close=17.4600",kept; flagged only
+VIX,off-calendar date,2023-06-19,"row on a non-trading day, Close=14.1900",kept; flagged only
+VIX,off-calendar date,2023-07-04,"row on a non-trading day, Close=13.7000",kept; flagged only
+VIX,off-calendar date,2023-09-04,"row on a non-trading day, Close=13.8200",kept; flagged only
+VIX,off-calendar date,2023-11-23,"row on a non-trading day, Close=12.8000",kept; flagged only
+VIX,off-calendar date,2024-01-15,"row on a non-trading day, Close=13.2500",kept; flagged only
+VIX,off-calendar date,2024-02-19,"row on a non-trading day, Close=14.7100",kept; flagged only
+VIX,off-calendar date,2024-05-27,"row on a non-trading day, Close=12.3600",kept; flagged only
+VIX,off-calendar date,2024-06-19,"row on a non-trading day, Close=12.4800",kept; flagged only
+VIX,off-calendar date,2024-07-04,"row on a non-trading day, Close=12.2600",kept; flagged only
+VIX,off-calendar date,2024-09-02,"row on a non-trading day, Close=15.5500",kept; flagged only
+VIX,off-calendar date,2024-11-28,"row on a non-trading day, Close=13.9000",kept; flagged only
+VIX,off-calendar date,2025-01-09,"row on a non-trading day, Close=18.0700",kept; flagged only
+VIX,off-calendar date,2025-01-20,"row on a non-trading day, Close=15.8100",kept; flagged only
+VIX,off-calendar date,2025-02-17,"row on a non-trading day, Close=15.3700",kept; flagged only
+VIX,off-calendar date,2025-05-26,"row on a non-trading day, Close=20.5700",kept; flagged only
+VIX,off-calendar date,2025-06-19,"row on a non-trading day, Close=22.1700",kept; flagged only
+VIX,off-calendar date,2025-07-04,"row on a non-trading day, Close=17.4800",kept; flagged only
+VIX,off-calendar date,2025-09-01,"row on a non-trading day, Close=16.1200",kept; flagged only
+VIX,off-calendar date,2025-11-27,"row on a non-trading day, Close=17.2100",kept; flagged only
+VIX,off-calendar date,2026-01-19,"row on a non-trading day, Close=18.8400",kept; flagged only
+VIX,off-calendar date,2026-02-16,"row on a non-trading day, Close=21.2000",kept; flagged only
+VIX,off-calendar date,2026-05-25,"row on a non-trading day, Close=16.5900",kept; flagged only
+VIX,off-calendar date,2026-06-19,"row on a non-trading day, Close=16.7800",kept; flagged only
+VIX,off-calendar date,2026-07-03,"row on a non-trading day, Close=15.8100",kept; flagged only
+VIX,off-calendar date,2026-09-07,"row on a non-trading day, Close=15.3000",kept; flagged only
+VIX,off-calendar date,2026-11-26,"row on a non-trading day, Close=26.8000",kept; flagged only
 VIX,jump > 25%,2018-02-02,+28.5% (13.4700 on 2018-02-01 -> 17.3100),flagged; value kept unchanged
 VIX,jump > 25%,2018-02-05,+115.6% (17.3100 on 2018-02-02 -> 37.3200),flagged; value kept unchanged
 VIX,jump > 25%,2018-03-22,+30.7% (17.8600 on 2018-03-21 -> 23.3400),flagged; value kept unchanged
@@ -218,10 +240,10 @@ US10Y,missing price,2025-10-13,Close=NaN,Close set to NaN; row kept
 US10Y,missing price,2025-11-11,Close=NaN,Close set to NaN; row kept
 US10Y,missing price,2026-10-12,Close=NaN,Close set to NaN; row kept
 US10Y,missing price,2026-11-11,Close=NaN,Close set to NaN; row kept
-US10Y,off-calendar date,2021-04-02,"row on a non-consensus day, Close=1.7200",kept; flagged only
-US10Y,off-calendar date,2023-04-07,"row on a non-consensus day, Close=3.3900",kept; flagged only
-US10Y,off-calendar date,2025-01-09,"row on a non-consensus day, Close=4.6800",kept; flagged only
-US10Y,off-calendar date,2026-04-03,"row on a non-consensus day, Close=4.3500",kept; flagged only
+US10Y,off-calendar date,2021-04-02,"row on a non-trading day, Close=1.7200",kept; flagged only
+US10Y,off-calendar date,2023-04-07,"row on a non-trading day, Close=3.3900",kept; flagged only
+US10Y,off-calendar date,2025-01-09,"row on a non-trading day, Close=4.6800",kept; flagged only
+US10Y,off-calendar date,2026-04-03,"row on a non-trading day, Close=4.3500",kept; flagged only
 US10Y,jump > 25%,2020-03-09,-27.0% (0.7400 on 2020-03-06 -> 0.5400),flagged; value kept unchanged
 US10Y,jump > 25%,2020-03-10,+40.7% (0.5400 on 2020-03-09 -> 0.7600),flagged; value kept unchanged
 US10Y,jump > 25%,2020-03-17,+39.7% (0.7300 on 2020-03-16 -> 1.0200),flagged; value kept unchanged

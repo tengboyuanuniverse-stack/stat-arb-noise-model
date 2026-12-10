@@ -1,5 +1,6 @@
 pandas>=2.0
 numpy>=1.26
 requests>=2.31
+exchange_calendars>=4.5   # NYSE session calendar (D6)
 pyarrow>=14   # optional: Parquet copies; SQLite works without it
 pytest>=7.0

@@ -192,3 +192,72 @@ it is stated in the README.
 **Follow-up (not done yet):** unit tests for the cleaning and alignment
 logic on small synthetic data, so the logic is tested even where the real
 data hasn't been pulled. Tracked in the README under "Next steps".
+
+---
+
+## D6 — Trading calendar source and the gap rule (decided 2026-12-10; replaces D1's calendar source, keeps D1's rules)
+
+**Calendar:** the NYSE session calendar from the `exchange_calendars`
+package (`XNYS`), from the study start to the latest date any tradable has
+data. It replaces the consensus calendar (a day counted if at least half of
+the tradables had a row).
+
+**Why:** with a larger universe that includes later listings, a consensus
+can fall below 50% on real early trading days and silently drop them. An
+exchange calendar doesn't depend on the data. It was checked against SPY's
+history before switching: an exact match over 2018-01-02 to 2026-12-09,
+including the one-off closures on 2018-12-05 and 2025-01-09. The consensus
+is still computed, but only as a cross-check, and any disagreement is
+printed in the cleaning report.
+
+**Gap rule (applies to D1 and the data tests):** gaps are allowed, but
+unlogged gaps are not. A day missing inside a tradable's history (a trading
+halt, for example) passes the tests if the cleaning checks logged it. The
+earlier test asserted that tradables had *no* gaps; that held for 23 liquid
+names but isn't a reasonable expectation at 150+.
+
+D1's alignment rules are unchanged: off-calendar values are dropped and
+logged, and missing values stay NaN with no filling.
+
+---
+
+## D7 — Universe expansion to 150 (decided 2026-12-10)
+
+**Size:** 148 tradables (56 ETFs, 92 stocks) plus VIX and US10Y. The code
+is built to scale to about 200. See `src/universe.py` for the list.
+
+**Selection rules:**
+- **ETFs:** launched before 2016 and liquid today, with **one fund per
+  exposure**. Near-identical funds (GLD/IAU, BND/AGG, EEM/IEMG, HYG/JNK,
+  MDY/IJH, ...) are left out, because they are trivially cointegrated and
+  would crowd pair selection, the same problem as SPY/VOO. SPY/VOO stays
+  as the deliberate negative control (D4). XLC (2018) and XLRE (2015) are
+  kept to complete the sector set; XLC's late start is logged, not a gap.
+- **Stocks:** listed well before 2016, large and liquid today, spread
+  across all eleven sectors.
+- **Excluded:** names with a ticker change or a large spin-off in
+  2018–2026 (GE, MMM, RTX, T, DD, DOW, IBM, LIN), whose adjusted histories
+  are hard to verify. This exclusion is itself a selection choice and is
+  stated as such. Smaller spin-offs remain (PFE 2020, MRK 2021, EXC
+  2022). Checked after the pull: Tiingo adjusts them through a split
+  factor on the ex-date.
+- **Amended after the pull (same day):** BK was replaced by TRV. Tiingo
+  now maps the `BK` ticker to a TSX-listed fund with 5 rows, so BNY
+  Mellon falls under the ticker-change exclusion above. The data tests
+  now require every tradable to cover the full calendar unless its late
+  start is declared (`LATE_START`: XLC only).
+
+**Survivorship bias:** every name was picked in 2026 knowing it is large
+now. There is no point-in-time index membership data, so this can't be
+fixed, only stated (README Limitations). It applies with more force at
+150 names than at 23.
+
+**Effect on D4:** about 10,900 candidate pairs per training window instead
+of ~250. Benjamini–Hochberg stays the method. With this many correlated
+tests, the Benjamini–Yekutieli robustness check matters more and is
+reported alongside, not optionally.
+
+**Data budget:** Tiingo's free plan allows 50 requests an hour, 1,000 a
+day and 1 GB a month. Ingestion skips fresh caches, appends only new rows
+when the adjusted history is unchanged, and paces requests under a shared
+hourly budget. The first full pull of the new names takes about 3 hours.

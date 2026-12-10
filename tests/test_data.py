@@ -18,7 +18,7 @@ import pytest
 
 from src.cleaning import JUMP_THRESHOLD
 from src.storage import DB_PATH, read_close, read_table
-from src.universe import ENVIRONMENT, TRADABLE, UNIVERSE
+from src.universe import ENVIRONMENT, LATE_START, TRADABLE, UNIVERSE
 
 pytestmark = pytest.mark.skipif(
     not DB_PATH.exists(),
@@ -38,8 +38,9 @@ def _logged(log: pd.DataFrame, column: str, values: set[str]) -> set[tuple]:
 
 
 def test_no_unlogged_missing_trading_days(tables):
-    """Every NaN in the aligned panel is a logged alignment action, and the
-    tradables have no gaps at all inside their own history."""
+    """Every NaN in the aligned panel is a logged alignment action, and any
+    gap inside a tradable's own history was also flagged by the cleaning
+    checks. Gaps are allowed (halts happen); unlogged gaps are not."""
     close = read_close()
     cal = pd.to_datetime(tables["calendar"]["date"])
 
@@ -53,10 +54,32 @@ def test_no_unlogged_missing_trading_days(tables):
         f"unlogged gaps: {sorted(nan_cells - logged)[:10]}; "
         f"logged but not NaN: {sorted(logged - nan_cells)[:10]}")
 
+    # Coverage: a short history is a gap at the edges, which the inside-gap
+    # check can't see (a reused ticker once returned 5 rows of another
+    # company). Each tradable must span the calendar, or start on its
+    # known launch date.
+    short = []
+    for t in TRADABLE:
+        s = close[t]
+        want_first = pd.Timestamp(LATE_START.get(t, close.index[0]))
+        if s.first_valid_index() != want_first or \
+                s.last_valid_index() != close.index[-1]:
+            short.append((t, f"{s.first_valid_index():%Y-%m-%d}",
+                          f"{s.last_valid_index():%Y-%m-%d}"))
+    assert not short, f"tradables not covering the calendar: {short}"
+
+    flagged = _logged(tables["cleaning_log"], "check_name",
+                      {"missing trading day", "missing price",
+                       "non-positive price"})
+    inside_gaps = set()
     for t in TRADABLE:
         s = close[t]
         inside = s.loc[s.first_valid_index():s.last_valid_index()]
-        assert inside.notna().all(), f"{t} has gaps inside its history"
+        inside_gaps |= {(t, f"{d:%Y-%m-%d}")
+                        for d in inside.index[inside.isna()]}
+    assert inside_gaps <= flagged, (
+        f"gaps inside history not flagged by cleaning: "
+        f"{sorted(inside_gaps - flagged)[:10]}")
 
 
 def test_no_duplicate_dates(tables):
