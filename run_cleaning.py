@@ -14,25 +14,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pandas as pd
-
 from src.alignment import align
-from src.cleaning import (CHECK_ORDER, JUMP_THRESHOLD, clean,
-                          consensus_calendar, issues_frame)
-from src.data_loader import read_cache
-from src.universe import START_DATE, TRADABLE, UNIVERSE, group_of, is_environment
+from src.cleaning import CHECK_ORDER, JUMP_THRESHOLD, issues_frame
+from src.pipeline import prepare
+from src.universe import TRADABLE, UNIVERSE, group_of, is_environment
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
 
 
 def main() -> None:
-    raw = {t: read_cache(t) for t in UNIVERSE}
-    calendar = consensus_calendar({t: raw[t] for t in TRADABLE})
-    start = pd.Timestamp(START_DATE)
-    calendar = calendar[calendar >= start]
-
-    results = [clean(t, raw[t], calendar, study_start=start) for t in UNIVERSE]
+    prep = prepare()
+    raw, calendar, results = prep.raw, prep.calendar, prep.results
 
     lines = [
         "# Cleaning report",

@@ -3,8 +3,8 @@
 Statistical-arbitrage research on liquid US ETFs and stocks: estimate fair
 value, measure mispricing, and separate noise from information.
 
-**Status:** sessions 1–2 of the build. Data ingestion, cleaning checks and
-calendar alignment only. No storage layer, tests, or modelling yet.
+**Status:** morning sessions done. Data ingestion, cleaning checks,
+calendar alignment, a storage layer and data tests. No modelling yet.
 
 Research decisions (calendar alignment, the walk-forward split) are written
 down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
@@ -103,3 +103,44 @@ with no forward- or back-fill: 17 US10Y bond-market holidays, XLC's 116
 days before launch, and 2026-12-09 for both FRED series, whose data ends a
 day earlier. Each of the 173 actions is in
 [`reports/alignment_log.csv`](reports/alignment_log.csv).
+
+## Storage
+
+```bash
+python run_store.py     # rebuilds data/market.db and data/parquet/ from the cache
+```
+
+`run_store.py` runs the same cleaning and alignment as `run_cleaning.py`,
+then rebuilds everything from scratch (`src/storage.py`):
+
+| Where | What |
+|---|---|
+| `data/market.db` (SQLite) | `prices_raw` (as pulled), `prices_clean` (after cleaning; primary key `(ticker, date)`), `calendar`, `cleaning_log`, `alignment_log`, `meta` (build time and row counts) |
+| `data/parquet/close.parquet`, `volume.parquet` | The aligned panel (decision D1): one column per ticker on the trading calendar, NaN where there's no value. Written only if `pyarrow` is installed; `read_close()` falls back to SQLite otherwise. |
+
+Current build: 56,227 raw rows → 56,095 clean rows. The difference is the
+132 blank FRED holiday rows, each logged.
+
+**Raw data stays local.** `data/` (CSVs, the database, Parquet files) is
+gitignored. The repo holds the code, the decisions and the reports, and
+the data is rebuilt from them with `run_ingest.py` then `run_store.py`.
+
+## Data tests
+
+```bash
+pytest
+```
+
+Three tests run on the stored data (`tests/test_data.py`). Each fails on
+anything that happened without a log entry:
+
+| Test | Checks |
+|---|---|
+| Missing days | The aligned panel is on the trading calendar, and every NaN in it is a logged alignment action. Tradables have no gaps inside their own history. |
+| Duplicates | No duplicate `(ticker, date)` in clean prices or the calendar. Raw duplicates were logged, and raw − clean row counts equal the logged drops. |
+| Price sanity | Closes finite and positive, tradable volumes present and non-negative, environment series have no volume, and every one-day move over 25% was flagged. |
+
+Each test was checked against a deliberately corrupted database (a deleted
+row, a doubled price, a negative price), and each caught its case. On a
+fresh clone with no `data/market.db`, the tests skip with a message instead
+of failing.

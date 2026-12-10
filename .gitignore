@@ -4,8 +4,12 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Raw price cache from Yahoo Finance: re-downloaded by run_ingest.py
+# Data stays local: rebuilt by run_ingest.py (CSV cache) and run_store.py
+# (SQLite + Parquet). Only the code and the reports are versioned.
 data/*.csv
+data/*.db
+data/*.db-journal
+data/parquet/
 
 # API keys (Tiingo token) — never commit
 .env
