@@ -156,7 +156,7 @@ Rules: missing days are left as gaps (never filled); duplicate rows are dropped 
 | PLD | stock: real estate | tiingo | 2247 | 2018-01-02 | 2026-12-09 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SPG | stock: real estate | tiingo | 2247 | 2018-01-02 | 2026-12-09 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | O | stock: real estate | tiingo | 2247 | 2018-01-02 | 2026-12-09 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| VIX | environment | fred:VIXCLS | 2331 | 2018-01-02 | 2026-12-08 | 0 | 0 | 0 | 0 | 36 | 34 | 51 |
+| VIX | environment | fred:VIXCLS | 2332 | 2018-01-02 | 2026-12-09 | 0 | 0 | 0 | 0 | 36 | 34 | 51 |
 | US10Y | environment | fred:DGS10 | 2331 | 2018-01-02 | 2026-12-08 | 0 | 0 | 17 | 0 | 3 | 4 | 81 |
 
 ## Per ticker
@@ -926,7 +926,7 @@ Rules: missing days are left as gaps (never filled); duplicate rows are dropped 
 
 ### VIX (environment)
 
-- Rows pulled: 2331 from fred:VIXCLS; date range 2018-01-02 to 2026-12-08
+- Rows pulled: 2332 from fred:VIXCLS; date range 2018-01-02 to 2026-12-09
 - Environment variable (a level, not a price; no volume). Moves over 25% are common for this kind of series and are flagged, not treated as errors.
 - **Jump > 25%: 36** — action: flagged; value kept unchanged
   - 2018-02-02: +28.5% (13.4700 on 2018-02-01 -> 17.3100)
@@ -1321,6 +1321,6 @@ Off-calendar values dropped; trading days without a value left as NaN (no forwar
 | PLD | 0 | 0 | 0 | 0 | 2247 of 2247 |
 | SPG | 0 | 0 | 0 | 0 | 2247 of 2247 |
 | O | 0 | 0 | 0 | 0 | 2247 of 2247 |
-| VIX | 34 | 0 | 1 | 0 | 2246 of 2247 |
+| VIX | 34 | 0 | 0 | 0 | 2247 of 2247 |
 | US10Y | 4 | 0 | 1 | 17 | 2229 of 2247 |
 

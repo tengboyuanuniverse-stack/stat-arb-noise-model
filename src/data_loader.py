@@ -11,15 +11,21 @@ per-ticker CSV cache.
 * Environment variables (VIX, US10Y) come from FRED's public CSV download;
   no key needed. They have no volume.
 
-``load`` keeps ``data/<TICKER>.csv`` (``Date,Close,Volume,Source``) up to
-date without wasting requests:
+The cache, ``data/<TICKER>.csv``, holds ``Date,Close,Volume,Source`` plus
+the unadjusted fields Tiingo returns in the same response:
+``RawClose,RawVolume,DivCash,SplitFactor``. The model uses the adjusted
+``Close``. The raw fields are for auditing corporate actions and for
+charging costs on actual traded prices. FRED rows leave them blank.
+
+``load`` keeps the cache up to date without wasting requests:
 
 * **Fresh cache** (already has the last completed NYSE session): no request.
 * **Stale cache**: fetch only the last few weeks and compare the overlap
   with the cache. If the overlapping adjusted closes match, append the new
   rows. If they don't, a dividend or split has re-based the adjusted
   history since the last pull, so the full history is fetched again.
-* **No cache**: fetch the full history.
+* **No cache**, or a Tiingo cache written before the raw fields were
+  kept: fetch the full history.
 
 Every Tiingo request goes through a shared request budget
 (``src/rate_limit.py``) that stays under the free plan's 50/hour and
@@ -49,6 +55,8 @@ from src.universe import FRED_SERIES, source_of
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 COLUMNS = ["Close", "Volume", "Source"]
+RAW_COLUMNS = ["RawClose", "RawVolume", "DivCash", "SplitFactor"]
+CACHE_COLUMNS = COLUMNS + RAW_COLUMNS
 TIMEOUT = 30
 USER_AGENT = "stat-arb-noise-model/0.1 (research script)"
 INGEST_LOG = DATA_DIR / "ingest_log.csv"
@@ -124,12 +132,16 @@ def download_tiingo(ticker: str, start: str, end: str | None = None
                           f"{resp.text[:200].strip()}")
     rows = resp.json()
     if not rows:
-        return pd.DataFrame(columns=COLUMNS)
+        return pd.DataFrame(columns=CACHE_COLUMNS)
     df = pd.DataFrame(rows)
     out = pd.DataFrame({
         "Close": df["adjClose"].astype(float),
         "Volume": df["adjVolume"].astype(float),
         "Source": "tiingo",
+        "RawClose": df["close"].astype(float),
+        "RawVolume": df["volume"].astype(float),
+        "DivCash": df["divCash"].astype(float),
+        "SplitFactor": df["splitFactor"].astype(float),
     })
     out.index = pd.to_datetime(df["date"]).dt.tz_localize(None).dt.normalize()
     out.index.name = "Date"
@@ -159,6 +171,8 @@ def download_fred(ticker: str, start: str, end: str | None = None
         "Volume": float("nan"),
         "Source": f"fred:{series}",
     })
+    for col in RAW_COLUMNS:
+        out[col] = float("nan")
     out.index = pd.to_datetime(raw[date_col])
     out.index.name = "Date"
     return out
@@ -171,13 +185,16 @@ def read_cache(ticker: str) -> pd.DataFrame:
                      index_col="Date")
     if "Source" not in df.columns:
         df["Source"] = "unknown"
-    return df[COLUMNS]
+    for col in RAW_COLUMNS:               # caches from before they were kept
+        if col not in df.columns:
+            df[col] = float("nan")
+    return df[CACHE_COLUMNS]
 
 
 def save_cache(ticker: str, df: pd.DataFrame) -> Path:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = cache_path(ticker)
-    df[COLUMNS].to_csv(path, index_label="Date")
+    df[CACHE_COLUMNS].to_csv(path, index_label="Date")
     return path
 
 
@@ -244,12 +261,17 @@ def load(ticker: str, start: str, end: str | None = None,
 
     target = last_completed_session()
     is_tiingo = source_of(ticker) == "tiingo"
+    # A Tiingo cache without the raw fields is refetched once in full.
+    upgrade = (is_tiingo and cached is not None
+               and cached["RawClose"].isna().all())
     try:
-        if cached is not None and cached.index.max() >= target:
+        if upgrade:
+            note = "cache upgrade: adding raw close, dividends, splits"
+        elif cached is not None and cached.index.max() >= target:
             return LoadResult(ticker, cached, "cache",
                               note=f"fresh to {target:%Y-%m-%d}")
 
-        if cached is not None and is_tiingo and end is None:
+        elif cached is not None and is_tiingo and end is None:
             since = cached.index.max() - pd.Timedelta(days=OVERLAP_DAYS)
             recent = download(ticker, f"{since:%Y-%m-%d}")
             if _overlap_matches(cached, recent):

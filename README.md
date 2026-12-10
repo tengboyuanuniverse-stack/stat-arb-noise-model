@@ -1,10 +1,25 @@
 # stat-arb-noise-model
 
-Statistical-arbitrage research on liquid US ETFs and stocks: estimate fair
-value, measure mispricing, and separate noise from information.
+Statistical-arbitrage research on liquid US ETFs and stocks. The question
+(decision D8): **how much of a pairs-trading backtest comes from selecting
+noise?**
 
-**Status:** morning sessions done. Data ingestion, cleaning checks,
-calendar alignment, a storage layer and data tests. No modelling yet.
+- **Part A, the new contribution:** a benchmark on synthetic panels
+  where the true pairs are known. It measures how often standard
+  selection rules (distance, correlation, Engle–Granger, Johansen) pick
+  noise, whether FDR corrections (BH, BY, dBH) keep their promise when
+  pair tests share legs, and how much of a backtest's Sharpe ratio is
+  selection inflation. Each method is compared with random selection at
+  the same rate.
+- **Part B, a pre-registered replication and extension of earlier work:**
+  the same measures on 148 real ETFs and stocks.
+
+[`docs/LITERATURE.md`](docs/LITERATURE.md) sets out what is already known
+and why the new part is Part A.
+
+**Status:** data foundation done: 150 series on the NYSE calendar, logged
+cleaning and alignment, a reproducible store, and data tests. D8 (the
+research design) is proposed and awaiting confirmation. No modelling yet.
 
 Research decisions (calendar alignment, the walk-forward split) are written
 down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
@@ -154,8 +169,20 @@ then rebuilds everything from scratch (`src/storage.py`):
 
 | Where | What |
 |---|---|
-| `data/market.db` (SQLite) | `prices_raw` (as pulled), `prices_clean` (after cleaning; primary key `(ticker, date)`), `calendar`, `cleaning_log`, `alignment_log`, `meta` (build time and row counts) |
+| `data/market.db` (SQLite) | `prices_raw` (as pulled), `prices_clean` (after cleaning; primary key `(ticker, date)`), `calendar`, `cleaning_log`, `alignment_log`, `inputs` (SHA-256 of each cached CSV), `meta` (build ID, code commit, build time, row counts) |
 | `data/parquet/close.parquet`, `volume.parquet` | The aligned panel (decision D1): one column per ticker on the trading calendar, NaN where there's no value. Written only if `pyarrow` is installed; `read_close()` falls back to SQLite otherwise. |
+
+Price tables hold the adjusted `close` and `volume` the model uses, plus
+Tiingo's unadjusted `raw_close`, `raw_volume`, `div_cash` and
+`split_factor`. These come in the same response, so they cost no extra
+requests. They make corporate actions auditable without new API calls,
+and let costs be charged on actual traded prices.
+
+**Build ID.** Each build hashes every input file plus the code commit
+into a `build_id` (e.g. `af4f4c758827`), and `storage.build_id()`
+returns it. Every result records it (D8), so any number can be traced to
+the exact data and code that produced it. If a dividend re-bases a
+history, the next build gets a new ID.
 
 Current build (150 tickers): 337,102 raw rows → 336,970 clean rows. The difference is the
 132 blank FRED holiday rows, each logged.
@@ -206,5 +233,15 @@ of failing.
 - [ ] Unit tests for the cleaning and alignment logic on small synthetic
   data, so the logic is tested even on a fresh clone with no data pulled
   (the current data tests skip there).
-- [ ] Session 3: implement D3–D5 (pair selection, baseline, noise filter)
-  inside the D2 walk-forward.
+- [x] Literature note ([`docs/LITERATURE.md`](docs/LITERATURE.md)); D8
+  amended from it.
+- [ ] Confirm D8, then give it a public timestamp (a public repo, OSF or
+  AsPredicted) before Part A runs.
+- [ ] Part A: synthetic panel generator and the D8 sanity checks (these
+  are also the synthetic unit tests above), then the benchmark runs.
+- [ ] Part B: D2–D5 on the walk-forward folds; define the noise filter in
+  its own entry before fitting it.
+- [ ] Literature follow-ups: full-text read of Rad et al. and Huck &
+  Afawubo; citations for cointegration-test size under GARCH and fat
+  tails; recheck for new work before release.
+- [ ] Open the holdout once, at the end.

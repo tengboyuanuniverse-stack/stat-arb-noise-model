@@ -261,3 +261,165 @@ reported alongside, not optionally.
 day and 1 GB a month. Ingestion skips fresh caches, appends only new rows
 when the adjusted history is unchanged, and paces requests under a shared
 hourly budget. The first full pull of the new names takes about 3 hours.
+
+---
+
+## D8 — Research direction: selection-noise benchmark plus a pre-registered null test (proposed 2026-12-10)
+
+> Status: **proposed, not yet confirmed.** No benchmark or model code is
+> written until it is. Once confirmed it is binding; changes only via a
+> new dated entry.
+>
+> **Amended 2026-12-10, before confirmation,** after the literature review
+> (`docs/LITERATURE.md` §6–7). Five changes:
+> 1. an equal-rate random-selection control;
+> 2. dBH among the methods, if it can be implemented validly;
+> 3. FDR control under pair dependence as a primary Part A outcome;
+> 4. Part B reframed as a replication and extension;
+> 5. pre-registration must be publicly timestamped.
+>
+> The text below is the amended version.
+
+**The question:** how much of a pairs-trading backtest comes from
+*selecting noise*, meaning pairs that looked related in the training
+window but weren't? Part A measures it where the truth is known. Part B
+measures it on the 148 real tradables under D2–D5, and compares the
+result with Part A's no-real-pairs case.
+
+**Contribution, after the literature review.** The new part is **Part
+A**: a known-truth benchmark of pair selection itself. Existing method
+comparisons use real data, where false selections can't be counted. The
+general overfitting tools aren't built for pair tests that share legs.
+The closest injected-truth study (Zheng 2026) evaluates generic
+strategies, not pairs. No study was found that checks whether BH keeps
+its FDR target in pair screening.
+
+**Part B is not new on its own:** Gatev et al. (2006) compared real pairs
+with random pairs, and Chen (2026) ran an FDR-screened S&P 500 pairs test
+against a selection-bias null. Part B is presented as a
+**pre-registered replication and extension** of that work. References
+and caveats are in `docs/LITERATURE.md`.
+
+### Part A — synthetic benchmark (truth known)
+
+**Panels shaped like the real data:** 148 series and 2,247 days, run
+through the same walk-forward geometry as D2 (756 training days, 21-day
+embargo, 126 test days).
+
+**Data-generating process.** Log prices come from a market factor plus
+sector factors plus idiosyncratic noise. Factor loadings and volatilities
+are calibrated to the real data **before the holdout only** (up to
+2025-12-09). K pairs are planted as truly cointegrated: their spread is a
+mean-reverting (Ornstein–Uhlenbeck) process with half-lives drawn from 5
+to 60 days. Every other pair is non-cointegrated by construction.
+
+**Scenarios,** each a variant of that process:
+
+| Axis | Values |
+|---|---|
+| True pairs K | 0 (pure null), 10, 50 |
+| Innovations | Gaussian; Student-t (df = 4) with volatility clustering and a calm/stressed regime switch in which factor volatility, and so cross-correlation, rises |
+| Stability | Stable; half of the true pairs break (cointegration ends) mid-sample |
+
+K = 0 is the key case. Every selected pair is false there, so any
+backtest profit is selection noise by definition.
+
+**Methods compared,** all with D3's strategy and D5's costs:
+- **Distance:** the top 20 pairs by sum of squared normalised-price
+  differences (the Gatev rule).
+- **Correlation:** the top 20 pairs by return correlation.
+- **Engle–Granger:** uncorrected p < 0.05, BH at q = 0.10, BY at q = 0.10.
+- **Johansen trace test** (bivariate), uncorrected and with BH at
+  q = 0.10. It is the other standard cointegration test, and Monte Carlo
+  work reports it over-rejects (finds spurious cointegration) under
+  heteroskedastic errors more than Engle–Granger does. That bears
+  directly on the FDR question.
+- **Engle–Granger with dBH** at q = 0.10 (Fithian & Lei 2022), the FDR
+  procedure built for dependent tests. **Conditional:** dBH needs a model
+  of how the test statistics depend on each other, which the paper gives
+  for z- and t-statistics, not for Engle–Granger statistics. It is
+  included only if a valid implementation exists, checked by the same
+  sanity tests as the others. Otherwise it is dropped in a dated entry
+  that gives the reason.
+- **Equal-rate random control** (from Zheng 2026). For every method,
+  scenario, fold and replication, select at random the same number of
+  pairs the method selected. A method **carries information only if its
+  false-discovery proportion is below its control's.** Otherwise it is
+  just stricter, and a method that simply selects fewer pairs would look
+  better than it is. This matters when K > 0; at K = 0 every selection is
+  false for both.
+- **Not included: copula-based selection.** In the literature (e.g. Rad,
+  Low & Faff 2016) the copula method is mostly a trading rule applied to
+  pairs chosen another way. It adds a fitting step per pair, which is
+  expensive at about 10,900 pairs. It can be added later in a dated entry
+  if the main results warrant it.
+
+**Primary outcome — does FDR control hold up for pairs?** For BH, BY and
+dBH, the realised false-discovery proportion averaged over replications,
+compared with the target q, by scenario. Pair tests share legs and sit
+on a factor structure, with fat tails and breaks, so the theory doesn't
+settle whether BH stays at or below q. Exceeding q, and by how much, is
+the headline result whichever way it goes.
+
+**Also measured, per method, scenario and fold:**
+- **False-discovery proportion** of the selected set, beside the random
+  control's, and **power** (the share of true pairs found).
+- **Out-of-sample survival:** the D4 ADF check, reported separately for
+  true and false selected pairs. The survival rate of false pairs under
+  K = 0 is the calibrated null that Part B compares with.
+- **Selection inflation:** the in-sample Sharpe ratio of the selected pairs
+  minus their out-of-sample Sharpe ratio, gross and net of D5 costs.
+- **D5's precision and retention** for the baseline strategy.
+
+**Replications:** 100 per scenario, with seeds fixed and recorded. If
+compute forces fewer, that goes in a new dated entry before the runs.
+
+**The benchmark has to pass sanity checks first.** On independent
+Gaussian random walks with K = 0:
+- uncorrected Engle–Granger should select close to 5% of pairs;
+- BH should select at least one pair in at most about q of the
+  replications.
+
+These checks are the synthetic unit tests promised in D5's follow-up. If
+the harness fails them, it is fixed before anything else runs.
+
+### Part B — pre-registered real-data null test (replication and extension)
+
+Builds on Gatev et al. (2006, random-pair comparison) and Chen (2026,
+FDR-screened pairs against a selection-bias null); both are cited in any
+write-up. **What it adds:**
+- rules fixed and dated before any result;
+- a mixed universe of ETFs and stocks;
+- a comparison with a *known-truth* calibrated null from Part A, rather
+  than only a bootstrap null.
+
+- **Protocol:** D2–D5 exactly as written, on the 148 tradables. The D4
+  negative controls are reported separately.
+- **Primary outcomes, per fold and pooled:**
+  1. pairs selected under BH and BY;
+  2. the out-of-sample survival share, compared with Part A's K = 0
+     survival share calibrated to the same data;
+  3. the baseline's out-of-sample net return and D5 precision.
+- **Null hypothesis:** the real selected pairs survive out of sample no
+  more often than calibrated noise, and the baseline's net return is
+  ≤ 0. The result is reported whichever way it goes.
+- **The noise filter (D3) isn't defined yet.** It gets its own dated
+  entry before any fitting. Until then Part B's primary result is
+  baseline against calibrated null, not filter against baseline.
+- **Holdout (D2):** opened once, after Parts A and B are final on the
+  walk-forward folds. The date it was opened is recorded here.
+
+**Pre-registration must be public to count.** Local commit dates can be
+edited, so dating entries in this file isn't evidence on its own.
+Before Part A runs, D8 (as confirmed) gets a public timestamp: a push to
+a public repository, or a registration on OSF or AsPredicted. Which one
+is the project owner's choice, recorded here when made. Results produced
+before that timestamp are not described as pre-registered.
+
+**Order of work:** literature note (done 2026-12-10) → confirm D8 →
+public timestamp → harness and sanity tests → Part A runs → Part B on
+the walk-forward folds → recheck the literature → holdout, once.
+
+**Data provenance requirement (applies from now):** every result
+records the store's build ID, so it can be traced to the exact cached
+inputs (see Storage in the README).
