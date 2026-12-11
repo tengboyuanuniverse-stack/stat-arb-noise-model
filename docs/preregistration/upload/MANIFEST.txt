@@ -1,0 +1,9 @@
+Frozen copy of the stat-arb-noise-model design, for OSF registration.
+Source commit: 1a75526e37c99dc1d7bfd1f2814f6bfe1588e464 (2026-12-11, D8 confirmed)
+
+SHA-256  file (identical to the file at that commit)
+671f6e1ead8b087c6d326e03590fa8b0bb96786b2b05ecfd6e637681ee4d726a  DECISIONS.md
+eb9722b03b9dc8172e6b6fe16050bd468949a11206b8f1873981e76b7fc4fb98  docs/LITERATURE.md
+523bf774728978f3e629bde1f8cefd672245d7001cc6a38308dd5a9e2f081ae8  src/universe.py
+
+Verify from a clone:  git show 1a75526e37c99dc1d7bfd1f2814f6bfe1588e464:<file> | shasum -a 256

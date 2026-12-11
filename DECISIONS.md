@@ -416,6 +416,11 @@ a public repository, or a registration on OSF or AsPredicted. Which one
 is the project owner's choice, recorded here when made. Results produced
 before that timestamp are not described as pre-registered.
 
+*Recorded 2026-12-11:* the owner chose **OSF registration**. The files
+are frozen from commit `1a75526` in `docs/preregistration/upload/`, with
+steps and summary text in `docs/preregistration/OSF_REGISTRATION.md`.
+Registration DOI and date: *pending, to be recorded here.*
+
 **Order of work:** literature note (done 2026-12-10) → confirm D8 (done
 2026-12-11) →
 public timestamp → harness and sanity tests → Part A runs → Part B on

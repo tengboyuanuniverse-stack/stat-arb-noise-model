@@ -237,8 +237,8 @@ of failing.
 - [x] Literature note ([`docs/LITERATURE.md`](docs/LITERATURE.md)); D8
   amended from it.
 - [x] Confirm D8 (2026-12-11).
-- [ ] Give D8 a public timestamp (a public repo, OSF or AsPredicted)
-  before Part A runs.
+- [ ] Register D8 on OSF before Part A runs (package ready in
+  [`docs/preregistration/`](docs/preregistration/OSF_REGISTRATION.md)).
 - [ ] Part A: synthetic panel generator and the D8 sanity checks (these
   are also the synthetic unit tests above), then the benchmark runs.
 - [ ] Part B: D2–D5 on the walk-forward folds; define the noise filter in
