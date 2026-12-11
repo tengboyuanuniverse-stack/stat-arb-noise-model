@@ -266,9 +266,9 @@ hourly budget. The first full pull of the new names takes about 3 hours.
 
 ## D8 — Research direction: selection-noise benchmark plus a pre-registered null test (proposed 2026-12-10)
 
-> Status: **proposed, not yet confirmed.** No benchmark or model code is
-> written until it is. Once confirmed it is binding; changes only via a
-> new dated entry.
+> Status: **confirmed 2026-12-11** by the project owner, as amended
+> below. Binding from now on; changes only via a new dated entry.
+> No benchmark code runs until the public timestamp below is in place.
 >
 > **Amended 2026-12-10, before confirmation,** after the literature review
 > (`docs/LITERATURE.md` §6–7). Five changes:
@@ -416,7 +416,8 @@ a public repository, or a registration on OSF or AsPredicted. Which one
 is the project owner's choice, recorded here when made. Results produced
 before that timestamp are not described as pre-registered.
 
-**Order of work:** literature note (done 2026-12-10) → confirm D8 →
+**Order of work:** literature note (done 2026-12-10) → confirm D8 (done
+2026-12-11) →
 public timestamp → harness and sanity tests → Part A runs → Part B on
 the walk-forward folds → recheck the literature → holdout, once.
 

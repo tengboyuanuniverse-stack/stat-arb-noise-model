@@ -19,7 +19,8 @@ and why the new part is Part A.
 
 **Status:** data foundation done: 150 series on the NYSE calendar, logged
 cleaning and alignment, a reproducible store, and data tests. D8 (the
-research design) is proposed and awaiting confirmation. No modelling yet.
+research design) is confirmed (2026-12-11) and awaits a public timestamp.
+No modelling yet.
 
 Research decisions (calendar alignment, the walk-forward split) are written
 down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
@@ -235,8 +236,9 @@ of failing.
   (the current data tests skip there).
 - [x] Literature note ([`docs/LITERATURE.md`](docs/LITERATURE.md)); D8
   amended from it.
-- [ ] Confirm D8, then give it a public timestamp (a public repo, OSF or
-  AsPredicted) before Part A runs.
+- [x] Confirm D8 (2026-12-11).
+- [ ] Give D8 a public timestamp (a public repo, OSF or AsPredicted)
+  before Part A runs.
 - [ ] Part A: synthetic panel generator and the D8 sanity checks (these
   are also the synthetic unit tests above), then the benchmark runs.
 - [ ] Part B: D2–D5 on the walk-forward folds; define the noise filter in
