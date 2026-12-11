@@ -429,3 +429,39 @@ the walk-forward folds → recheck the literature → holdout, once.
 **Data provenance requirement (applies from now):** every result
 records the store's build ID, so it can be traced to the exact cached
 inputs (see Storage in the README).
+
+---
+
+## D9 — One-day scope for the selection-noise study (decided 2026-12-11; narrows D8, does not replace its question)
+
+> Status: decided by the project owner on 2026-12-11, before any benchmark
+> code was written. Reason: finish a first complete result today.
+
+**What is run today.**
+- **Part A, reduced:** the D8 data-generating process and all 12 scenarios
+  (K = 0/10/50 × Gaussian / fat-tailed with regime switch × stable /
+  breaking). Each replication is one independent window: 756 training
+  days, 21-day embargo, 126 test days. 100 replications per scenario.
+- **Methods:** distance top 20, correlation top 20, Engle–Granger
+  uncorrected (p < 0.05), BH and BY at q = 0.10, each with its equal-rate
+  random control.
+- **Dropped today, with reasons:** Johansen (no time to build and validate
+  a vectorised version); dBH (no valid dependence model for Engle–Granger
+  statistics, as D8 anticipated). Both can return in a later entry.
+- **Part B:** D4 selection (Engle–Granger + BH, q = 0.10) on the real
+  tradables over the D2 walk-forward folds, with out-of-sample survival
+  compared with Part A's K = 0 null calibrated to the same data, and the
+  D3 baseline strategy's gross and net (D5) returns. The D3 noise filter
+  is still undefined and is not part of today's result.
+- **Engle–Granger implementation:** vectorised in numpy (OLS of log A on
+  log B with intercept, ADF with one lag and a constant on the residual,
+  MacKinnon p-value with N = 2), validated against statsmodels `coint`.
+  Each pair is tested in one direction (A on B, alphabetical order).
+- **Holdout:** not opened today. It stays closed until Parts A and B are
+  final and reviewed.
+
+**Pre-registration.** OSF registration was not submitted before this
+code ran. Today's results are therefore **not described as
+pre-registered**. The design they follow was fixed in local commits
+dated before the code (D8 confirmed 2026-12-11, commit 1a75526). That is
+stated as a limitation.

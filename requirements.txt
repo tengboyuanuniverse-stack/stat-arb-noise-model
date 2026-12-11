@@ -4,3 +4,5 @@ requests>=2.31
 exchange_calendars>=4.5   # NYSE session calendar (D6)
 pyarrow>=14   # optional: Parquet copies; SQLite works without it
 pytest>=7.0
+statsmodels>=0.14   # Engle-Granger p-values (MacKinnon), reference ADF
+matplotlib>=3.8
