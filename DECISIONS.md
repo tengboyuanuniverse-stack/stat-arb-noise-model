@@ -454,8 +454,10 @@ inputs (see Storage in the README).
   D3 baseline strategy's gross and net (D5) returns. The D3 noise filter
   is still undefined and is not part of today's result.
 - **Engle–Granger implementation:** vectorised in numpy (OLS of log A on
-  log B with intercept, ADF with one lag and a constant on the residual,
-  MacKinnon p-value with N = 2), validated against statsmodels `coint`.
+  log B with intercept, ADF with one lag and no constant on the residual,
+  as statsmodels does, MacKinnon p-value with N = 2), validated against
+  statsmodels `coint`. *Corrected 2026-12-11: this line first said "with
+  a constant", which was wrong. The code and statsmodels use none.*
   Each pair is tested in one direction (A on B, alphabetical order).
 - **Holdout:** not opened today. It stays closed until Parts A and B are
   final and reviewed.
@@ -465,3 +467,15 @@ code ran. Today's results are therefore **not described as
 pre-registered**. The design they follow was fixed in local commits
 dated before the code (D8 confirmed 2026-12-11, commit 1a75526). That is
 stated as a limitation.
+
+**Recorded after the runs, 2026-12-11:**
+- The sanity checks passed before any scenario ran: uncorrected
+  Engle–Granger selected 5.14% of pairs on independent random walks, and
+  BH selected anything in 8% of 100 panels.
+- **Added beyond D9, labelled as robustness:** the whole benchmark rerun
+  with 5 and 10 ADF lags, after the false picks were seen to concentrate
+  on pairs sharing a leg with a true pair. The 1-lag run remains the
+  primary result.
+- Part B's out-of-sample survival is compared with the fat-tailed K = 0
+  null (closest to the real kurtosis), with the Gaussian null shown
+  beside it.

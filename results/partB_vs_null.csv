@@ -1,0 +1,6 @@
+method,real_mean_selected,null_mean_selected,real_survival,null_survival,real_sharpe_in_gross,real_sharpe_out_gross,real_sharpe_out_net,null_sharpe_in_gross,null_sharpe_out_gross,null_sharpe_out_net,real_folds_net_positive
+distance_top20,20.0,20.0,0.0667,0.0703,0.5208,0.6057,-1.7291,0.7796,0.0883,-1.6599,2/9
+correlation_top20,20.0,20.0,0.0833,0.0682,0.1103,-0.0217,-1.8085,0.2023,0.0764,-1.2764,0/9
+eg_uncorrected,913.3333,824.59,0.059,0.0817,1.1724,0.4748,-0.0601,1.4698,0.1688,-0.375,4/9
+eg_bh,47.6667,62.75,0.0816,0.0825,1.1079,0.3852,-0.2361,1.1311,-0.0913,-0.3401,2/7
+eg_by,2.2222,10.59,0.05,0.1601,0.8889,0.9318,0.2602,0.7551,0.3394,0.1461,4/5

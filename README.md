@@ -17,14 +17,97 @@ noise?**
 [`docs/LITERATURE.md`](docs/LITERATURE.md) sets out what is already known
 and why the new part is Part A.
 
-**Status:** data foundation done: 150 series on the NYSE calendar, logged
-cleaning and alignment, a reproducible store, and data tests. D8 (the
-research design) is confirmed (2026-12-11) and awaits a public timestamp.
-No modelling yet.
+**Status (2026-12-11):** first complete results, below. The scope run
+today is set by D9: Johansen and dBH are left for later, the holdout is
+untouched, and the results are **not pre-registered** (the OSF
+registration was not submitted before the code ran).
 
 Research decisions (calendar alignment, the walk-forward split) are written
 down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
 depends on them runs.
+
+## Results (2026-12-11)
+
+**1. FDR control does not survive realistic pair screening.** Every pair
+of 148 series is tested with Engle–Granger (10,878 tests per window), and
+Benjamini–Hochberg keeps the pairs at q = 0.10. On synthetic panels where
+the true pairs are planted and known (calibrated to the real data; 100
+panels per scenario):
+
+![Realised FDR against the 10% target](figures/fdr_vs_target.png)
+
+- **Gaussian, homoskedastic returns:** BH roughly holds with few true
+  pairs (6–9%), but reaches **20% with 50 true pairs**. False picks
+  cluster on true pairs' legs: with 10 true pairs, 88% of false picks
+  share a stock with a true pair (25% expected by chance). A pair
+  built on a cointegrated leg has a residual that is a random walk plus a
+  large mean-reverting part, and short-lag ADF tests over-reject on
+  exactly that.
+- **Fat tails, volatility clustering and calm/stressed regimes** (median
+  kurtosis 12 against 14 in the real data): **BH's realised FDR is
+  43–50%, four to five times the target**, even with no true pairs at all.
+  This doesn't come from shared legs. It comes from heteroskedasticity
+  distorting the test far out in the tail, where BH sets its threshold.
+- **More lags don't fix it.** With 10 ADF lags, BH is still at 26–35%
+  under fat tails, and its power falls to 2–8% of true pairs. BY (valid
+  under any dependence) is closer but still exceeds its target: 14–19%.
+- **Sanity checks passed first:** on independent Gaussian random walks,
+  uncorrected Engle–Granger selects 5.1% of pairs, and BH selects anything
+  in 8% of panels (target ≤ 10%).
+
+**2. On the real data, the selected pairs are indistinguishable from
+noise.** D4's protocol (Engle–Granger + BH, q = 0.10) was run on the
+148 real tradables over the 9 walk-forward windows (2018–2025; holdout
+not opened) and compared with the simulated null with *no* true pairs:
+
+![Real selections against a no-true-pairs null](figures/real_vs_null.png)
+
+| BH picks | Real data | Null, fat tails (no true pairs) | Null, Gaussian (no true pairs) |
+|---|---|---|---|
+| Pairs selected per window | 48 | 63 | 3 |
+| Survive out of sample (ADF p < 0.05, training β) | 8.2% (35 of 429) | 8.3% | 1.8% |
+| Sharpe, gross: in-sample → out-of-sample | 1.11 → 0.39 | 1.13 → −0.09 | 1.18 → 0.23 |
+| Sharpe, net of D5 costs, out-of-sample | −0.24 | −0.34 | |
+
+- Judged against a Gaussian null, 48 selections per window would look
+  like overwhelming evidence of real pairs. Judged against a null with
+  the real data's tails, they are fewer than pure noise produces on
+  average (63), and 14% of null panels select at least as many. **The apparent significance of a
+  pair screen depends on the null's tails, not on the pairs.**
+- About 1.1 Sharpe of in-sample performance is what selection alone
+  delivers, with or without true pairs. Net of costs the baseline loses
+  money out of sample, positive in only 2 of the 7 windows where BH
+  selected anything.
+- **Negative controls (D4):** SPY/VOO is selected and survives in every
+  window, but costs swamp it (net Sharpe −4.5). XLK/AAPL is never
+  cointegrated (p ≥ 0.23). XLK/MSFT passes at p < 0.05 in 3 of 9 windows,
+  but survives out of sample in only 1.
+
+**What this means.** The Engle–Granger plus FDR screen, a standard
+"statistically disciplined" way to choose pairs, gives false confidence on
+data with realistic tails. Its nominal 10% error rate is about 45%, and
+on real ETFs and stocks its picks perform like the picks it makes from
+pure noise.
+
+**Caveats.**
+- The null's tails are calibrated, not real. A different volatility
+  model would move the 43–50% figure, though not the Gaussian-vs-fat-tail
+  gap.
+- Out-of-sample survival uses a 126-day ADF test with low power: even
+  true pairs survive only 20–50% of the time.
+- One test direction per pair (alphabetical).
+- Survivorship bias in the universe (see Limitations).
+
+**Reproduce** (about 5 minutes on 12 cores):
+
+```bash
+python run_benchmark.py --sanity && for L in 1 5 10; do python run_benchmark.py --lags $L; done
+python run_real.py && python make_figures.py
+```
+
+Seeds are fixed (`SEED = 20261211`), and every result row records the
+store's build ID. The vectorised Engle–Granger and ADF tests match
+statsmodels to 1e-8 (`tests/test_selection.py`).
 
 ## Universe
 
@@ -237,12 +320,12 @@ of failing.
 - [x] Literature note ([`docs/LITERATURE.md`](docs/LITERATURE.md)); D8
   amended from it.
 - [x] Confirm D8 (2026-12-11).
-- [ ] Register D8 on OSF before Part A runs (package ready in
-  [`docs/preregistration/`](docs/preregistration/OSF_REGISTRATION.md)).
-- [ ] Part A: synthetic panel generator and the D8 sanity checks (these
-  are also the synthetic unit tests above), then the benchmark runs.
-- [ ] Part B: D2–D5 on the walk-forward folds; define the noise filter in
-  its own entry before fitting it.
+- [x] Part A (D9 scope): simulator, sanity checks, 12 scenarios × 100
+  panels, lag robustness. Part B: D4 selection on the 9 walk-forward
+  windows against the calibrated null.
+- [ ] Part A extensions: Johansen; a heteroskedasticity-robust test
+  (e.g. wild-bootstrap ADF) to see whether it restores FDR control.
+- [ ] Define the D3 noise filter in its own entry, then test it.
 - [ ] Literature follow-ups: full-text read of Rad et al. and Huck &
   Afawubo; citations for cointegration-test size under GARCH and fat
   tails; recheck for new work before release.
