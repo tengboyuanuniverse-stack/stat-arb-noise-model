@@ -21,7 +21,7 @@ import pandas as pd
 
 from src.experiment import run_panel
 from src.selection import all_pairs
-from src.simulate import calibrate, simulate
+from src.simulate import calibrate, load_calibration, save_calibration, simulate
 from src.storage import build_id
 from src.universe import TRADABLE, group_of
 
@@ -55,6 +55,24 @@ def _job(args):
     return rows
 
 
+CAL_FILE = Path("results/calibration.json")
+
+
+def get_calibration():
+    """Calibrate from the local store if it exists (and refresh the
+    snapshot); otherwise use the committed snapshot, so a fresh clone
+    reproduces Part A without market data or an API key."""
+    parquet = Path("data/parquet/close.parquet")
+    if parquet.exists():
+        cal = calibrate(pd.read_parquet(parquet), {t: group_of(t) for t in TRADABLE})
+        bid = build_id(Path("data/market.db"))
+        CAL_FILE.parent.mkdir(exist_ok=True)
+        save_calibration(cal, CAL_FILE, bid)
+        return cal, bid
+    print(f"No local data: using the calibration snapshot {CAL_FILE}")
+    return load_calibration(CAL_FILE)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=100)
@@ -64,8 +82,7 @@ def main():
                     help="ADF lags in Engle-Granger (D9: 1; others are robustness runs)")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = ap.parse_args()
-    close = pd.read_parquet("data/parquet/close.parquet")
-    cal = calibrate(close, {t: group_of(t) for t in TRADABLE})
+    cal, bid = get_calibration()
     if a.sanity:
         return sanity(cal, a)
     seeds = np.random.SeedSequence(SEED).generate_state(len(SCENARIOS) * a.reps)
@@ -75,7 +92,7 @@ def main():
     with Pool(a.workers, initializer=_init, initargs=(cal, a.lags)) as pool:
         rows = [r for out in pool.imap_unordered(_job, jobs, chunksize=4) for r in out]
     df = pd.DataFrame(rows).sort_values(["scenario", "rep", "method"])
-    df["build_id"] = build_id(Path("data/market.db"))
+    df["build_id"] = bid
     df["lags"] = a.lags
     tag = "" if a.lags == 1 else f"_lags{a.lags}"
     os.makedirs("results", exist_ok=True)

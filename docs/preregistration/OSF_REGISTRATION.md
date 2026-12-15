@@ -1,5 +1,10 @@
 # OSF registration of D8
 
+> **Not submitted (2026-12-11).** The study was run the same day under
+> D9, before any registration, so its results are not described as
+> pre-registered. This package is kept as a record of the design as
+> frozen at commit `1a75526`.
+
 Purpose: give D8 a public, uneditable timestamp before any benchmark code
 runs (D8, "Pre-registration must be public to count"). Prepared
 2026-12-11. The project owner creates the account and submits; nothing

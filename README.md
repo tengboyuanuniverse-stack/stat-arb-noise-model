@@ -1,26 +1,36 @@
 # stat-arb-noise-model
 
-Statistical-arbitrage research on liquid US ETFs and stocks. The question
-(decision D8): **how much of a pairs-trading backtest comes from selecting
-noise?**
+**How much of a pairs-trading backtest is selected noise?**
 
-- **Part A, the new contribution:** a benchmark on synthetic panels
-  where the true pairs are known. It measures how often standard
-  selection rules (distance, correlation, Engle–Granger, Johansen) pick
-  noise, whether FDR corrections (BH, BY, dBH) keep their promise when
-  pair tests share legs, and how much of a backtest's Sharpe ratio is
-  selection inflation. Each method is compared with random selection at
-  the same rate.
-- **Part B, a pre-registered replication and extension of earlier work:**
-  the same measures on 148 real ETFs and stocks.
+> **Thesis.** Standard pair screening (Engle–Granger cointegration tests
+> with false-discovery-rate control) is miscalibrated in realistic
+> markets. Under fat tails, volatility clustering and regime switches, a
+> 10% false-discovery target delivers 43–50% false pairs. On 148 real US
+> ETFs and large stocks, the pairs it selects are statistically
+> indistinguishable from pairs selected out of pure noise.
 
-[`docs/LITERATURE.md`](docs/LITERATURE.md) sets out what is already known
-and why the new part is Part A.
+**What's new.**
+- **A known-truth benchmark of pair selection** (Part A). Synthetic
+  panels calibrated to real data, with planted cointegrated pairs, so
+  false selections can actually be counted. Earlier comparisons of
+  selection methods used real data, where they can't be.
+- **The first check, to our knowledge, of whether BH/BY keep their FDR
+  target in pair screening**, where tests share legs and sit on a factor
+  structure. They don't once tails are realistic, and adding test lags
+  doesn't fix it.
+- **A real-data test against a calibrated null** (Part B), extending
+  Gatev et al. (2006) and Chen (2026): the significance of a pair screen
+  depends on the null's tails, not on the pairs.
 
-**Status (2026-12-11):** first complete results, below. The scope run
-today is set by D9: Johansen and dBH are left for later, the holdout is
-untouched, and the results are **not pre-registered** (the OSF
-registration was not submitted before the code ran).
+Prior work and the novelty argument are in
+[`docs/LITERATURE.md`](docs/LITERATURE.md). Every research choice is
+dated in [`DECISIONS.md`](DECISIONS.md); the scope actually run is D9.
+
+**Scope and honesty notes.**
+- Johansen and dBH were planned (D8) but not run (D9).
+- The final-year holdout is untouched.
+- The results are **not pre-registered**: the OSF registration prepared
+  in `docs/preregistration/` was not submitted before the code ran.
 
 Research decisions (calendar alignment, the walk-forward split) are written
 down with dates in [`DECISIONS.md`](DECISIONS.md) before the code that
@@ -98,10 +108,22 @@ pure noise.
 - One test direction per pair (alphabetical).
 - Survivorship bias in the universe (see Limitations).
 
-**Reproduce** (about 5 minutes on 12 cores):
+**Reproduce.** Part A needs no market data or API key. It reads the
+fitted calibration in `results/calibration.json` (parameters only, no
+prices):
 
 ```bash
-python run_benchmark.py --sanity && for L in 1 5 10; do python run_benchmark.py --lags $L; done
+pip install -r requirements.txt
+pytest
+python run_benchmark.py --sanity
+for L in 1 5 10; do python run_benchmark.py --lags $L; done
+```
+
+Part B and the figures need the local store, built with a free Tiingo key
+(see Session 1 below):
+
+```bash
+python run_ingest.py && python run_cleaning.py && python run_store.py
 python run_real.py && python make_figures.py
 ```
 

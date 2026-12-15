@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "stat-arb-noise-model: how much of a pairs-trading backtest is selected noise?"
+authors:
+  - name: "TENG BOYUAN"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+abstract: >-
+  A known-truth benchmark of pair selection. Under fat tails and regime
+  switches, Engle-Granger screening with Benjamini-Hochberg at q = 0.10
+  yields a realised false discovery rate of 43-50%. On 148 US ETFs and
+  stocks, the selected pairs are indistinguishable from selections made
+  from pure noise.

@@ -8,7 +8,9 @@ other pair is non-cointegrated by construction.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -57,6 +59,20 @@ def calibrate(close: pd.DataFrame, groups: dict) -> Calibration:
                        float(mkt.std()),
                        np.array([gf[g].std() for g in range(len(names))]),
                        np.array(sig_idio))
+
+
+def save_calibration(cal: Calibration, path: Path, build_id: str) -> None:
+    """Write the fitted parameters (no prices) so Part A runs without data."""
+    d = {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in asdict(cal).items()}
+    d["build_id"] = build_id
+    path.write_text(json.dumps(d, indent=1))
+
+
+def load_calibration(path: Path) -> tuple[Calibration, str]:
+    d = json.loads(path.read_text())
+    bid = d.pop("build_id")
+    arr = {"group_idx", "b_mkt", "b_grp", "sig_grp", "sig_idio"}
+    return Calibration(**{k: (np.array(v) if k in arr else v) for k, v in d.items()}), bid
 
 
 def _t_unit(rng, shape, df=4):
