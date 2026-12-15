@@ -9,6 +9,6 @@ license: MIT
 abstract: >-
   A known-truth benchmark of pair selection. Under fat tails and regime
   switches, Engle-Granger screening with Benjamini-Hochberg at q = 0.10
-  yields a realised false discovery rate of 43-50%. On 148 US ETFs and
+  yields a realised false discovery rate of 43-52%. On 148 US ETFs and
   stocks, the selected pairs are indistinguishable from selections made
   from pure noise.

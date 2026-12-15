@@ -41,16 +41,16 @@ def evaluate(logp: np.ndarray, pi, pj, sel: np.ndarray, beta, alpha,
     }
 
 
-def run_panel(logp: np.ndarray, truth: np.ndarray | None, rng, offset: int = 0,
-              lags: int = 1, pairs=None, return_selection: bool = False):
-    """All methods on one window starting at `offset`.
+def run_panel(logp: np.ndarray, truth: np.ndarray | None, rng, lags: int = 1,
+              pairs=None):
+    """All methods on one window: train, embargo, test, from day 0.
 
     truth: boolean mask over pairs (None for real data).
     """
     pi, pj = all_pairs(logp.shape[1]) if pairs is None else pairs
-    tr_end = offset + TRAIN
+    tr_end = TRAIN
     te_start, te_end = tr_end + EMBARGO, tr_end + EMBARGO + TEST
-    sel, p, beta, alpha = select(logp[offset:tr_end], pi, pj, lags)
+    sel, p, beta, alpha = select(logp[:tr_end], pi, pj, lags)
     rows = []
     for m in METHODS:
         idx, surv, perf = evaluate(logp, pi, pj, sel[m], beta, alpha,
@@ -72,6 +72,4 @@ def run_panel(logp: np.ndarray, truth: np.ndarray | None, rng, offset: int = 0,
                 "survival_false": surv[~t].mean() if (~t).any() else np.nan,
             })
         rows.append(row)
-    if return_selection:
-        return rows, sel, p
     return rows

@@ -133,6 +133,7 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
         reps=("rep", "size"),
         mean_selected=("n_selected", "mean"),
         fdr=("fdp", "mean"),
+        fdr_se=("fdp", lambda x: x.std(ddof=1) / np.sqrt(len(x))),
         p_any_false=("any_false", "mean"),
         control_fdr=("control_fdp", "mean"),
         power=("power", "mean"),

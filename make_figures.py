@@ -25,8 +25,11 @@ def fig_fdr():
     for K in [0, 10, 50]:
         for fat in [False, True]:
             lab = f"K = {K}, {'fat tails + regimes' if fat else 'Gaussian'}"
-            pick = lambda d, m: d[(d.K == K) & (d.fat_tails == fat) & (d.method == m)].fdp.mean()
-            rows.append((lab, pick(a1, "eg_bh"), pick(a10, "eg_bh"), pick(a1, "eg_by")))
+            sub = lambda d, m: d[(d.K == K) & (d.fat_tails == fat) & (d.method == m)].fdp
+            pick = lambda d, m: sub(d, m).mean()
+            x = sub(a1, "eg_bh")
+            ci = 1.96 * x.std(ddof=1) / np.sqrt(len(x))
+            rows.append((lab, pick(a1, "eg_bh"), pick(a10, "eg_bh"), pick(a1, "eg_by"), ci))
     rows = rows[::-1]
     y = np.arange(len(rows))
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
@@ -39,12 +42,14 @@ def fig_fdr():
         face = color if k != 1 else "white"
         ax.scatter(vals, y, s=64, color=face, edgecolor=color, linewidth=2,
                    marker=marker, label=name, zorder=3)
+    ax.errorbar([r[1] for r in rows], y, xerr=[r[4] for r in rows], fmt="none",
+                ecolor=BLUE, elinewidth=1.2, capsize=3, zorder=2)
     for yi, r in zip(y, rows):
-        ax.text(r[1] + 0.015, yi, f"{r[1]:.0%}", va="center", fontsize=9, color=TEXT)
+        ax.text(r[1] + r[4] + 0.012, yi, f"{r[1]:.0%}", va="center", fontsize=9, color=TEXT)
     ax.set_yticks(y, [r[0] for r in rows])
     ax.set_xlim(0, 0.62)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    ax.set_xlabel("realised false discovery rate (mean over 200 panels: stable + breaking)")
+    ax.set_xlabel("realised false discovery rate, mean of 200 panels (bars: 95% CI for BH, 1 lag)")
     ax.grid(axis="y", visible=False)
     ax.set_title("FDR control for pair screening breaks under fat tails and regime switches",
                  loc="left", color=TEXT, fontsize=11, pad=12)

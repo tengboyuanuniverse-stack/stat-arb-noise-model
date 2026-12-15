@@ -479,3 +479,28 @@ stated as a limitation.
 - Part B's out-of-sample survival is compared with the fat-tailed K = 0
   null (closest to the real kurtosis), with the Gaussian null shown
   beside it.
+
+---
+
+## D10 — Release fixes after code review (decided 2026-12-15)
+
+> Status: decided 2026-12-15 before the v1.0 release. Every result in the
+> README was regenerated after these changes.
+
+- **Breaks happen after selection.** D8 said "mid-sample"; the first run
+  drew break days from day 451, so about 58% of broken pairs broke inside
+  the 756-day training window. They were scored as true pairs while not
+  cointegrated over training. Breaks are now drawn from the test period
+  onward (day 756+), so "true" always means cointegrated over training,
+  and a break means the relationship dies after it was selected. The K = 0
+  scenarios, the sanity checks and Part B are unaffected.
+- **Uncertainty reported.** Part A reports the realised FDR with a 95%
+  interval (100 panels per scenario). Part B tests whether real picks
+  survive at a different rate from the null's (two-sided binomial test).
+- **Reproducibility.** The fitted calibration (parameters only, no
+  prices) is saved in `results/calibration.json`. Part A reruns from a
+  fresh clone without market data and reproduces the committed results
+  exactly.
+- **Not changed:** one test direction per pair (alphabetical order), the
+  D4 protocol, and the closed holdout. Johansen, dBH, the D3 noise filter
+  and a heteroskedasticity-robust test remain future work.

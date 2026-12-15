@@ -130,7 +130,9 @@ def simulate(cal: Calibration, rng: np.random.Generator, K: int,
         pairs = np.sort(chosen, axis=1)
         if breaks:
             broken = rng.choice(K, K // 2, replace=False)
-            break_day[broken] = rng.integers(T // 2, T, len(broken))
+            # breaks happen after selection: cointegrated through training,
+            # then the spread becomes a random walk (D10)
+            break_day[broken] = rng.integers(TRAIN, T, len(broken))
         for k, (i, j) in enumerate(pairs):
             half_life = rng.uniform(5, 60)
             phi = 0.5 ** (1 / half_life)

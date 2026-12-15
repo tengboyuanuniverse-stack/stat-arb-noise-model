@@ -18,7 +18,9 @@ import numpy as np
 import pandas as pd
 
 from src.experiment import METHODS, evaluate, run_panel
-from src.selection import all_pairs
+from scipy.stats import binomtest
+
+from src.selection import all_pairs, engle_granger
 from src.simulate import EMBARGO, HOLDOUT_START, TEST, TRAIN
 from src.storage import build_id
 from src.universe import NEGATIVE_CONTROLS, TRADABLE
@@ -47,9 +49,7 @@ def main():
         lp = win[cols].to_numpy()
         pi, pj = all_pairs(len(cols))
         is_ctrl = np.array([(cols[i], cols[j]) in controls for i, j in zip(pi, pj)])
-        out, sel, p = run_panel(lp, None, rng, lags=a.lags,
-                                pairs=(pi[~is_ctrl], pj[~is_ctrl]),
-                                return_selection=True)
+        out = run_panel(lp, None, rng, lags=a.lags, pairs=(pi[~is_ctrl], pj[~is_ctrl]))
         dates = win.index
         for r in out:
             r.update(fold=f, n_tickers=len(cols),
@@ -57,7 +57,6 @@ def main():
                      test_end=dates[-1].date())
         rows += out
         # negative controls: tested and traded on their own, never in the main set
-        from src.selection import engle_granger
         ci, cj = pi[is_ctrl], pj[is_ctrl]
         _, cp, cb, ca = engle_granger(lp[:TRAIN], ci, cj, lags=a.lags)
         for k in range(len(ci)):
@@ -93,6 +92,11 @@ def main():
             null_sharpe_in_gross=nul.sharpe_in_gross.mean(),
             null_sharpe_out_gross=nul.sharpe_out_gross.mean(),
             null_sharpe_out_net=nul.sharpe_out_net.mean(),
+            # is the real survival share different from the null's? (two-sided)
+            survival_p=(binomtest(int(round((real.n_selected * real.survival.fillna(0)).sum())),
+                                  int(real.n_selected.sum()),
+                                  np.average(nul.survival.fillna(0), weights=nul.n_selected)).pvalue
+                        if real.n_selected.sum() and nul.n_selected.sum() else np.nan),
             real_folds_net_positive=f"{(real.sharpe_out_net > 0).sum()}/{real.sharpe_out_net.notna().sum()}",
         ))
     cmp = pd.DataFrame(cmp).round(4)

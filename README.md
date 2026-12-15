@@ -5,9 +5,11 @@
 > **Thesis.** Standard pair screening (Engle–Granger cointegration tests
 > with false-discovery-rate control) is miscalibrated in realistic
 > markets. Under fat tails, volatility clustering and regime switches, a
-> 10% false-discovery target delivers 43–50% false pairs. On 148 real US
+> 10% false-discovery target delivers 43–52% false pairs. On 148 real US
 > ETFs and large stocks, the pairs it selects are statistically
-> indistinguishable from pairs selected out of pure noise.
+> indistinguishable from pairs selected out of pure noise. So most of a
+> pairs backtest's in-sample edge can be selection noise, and the usual
+> statistical safeguard does not detect it.
 
 **What's new.**
 - **A known-truth benchmark of pair selection** (Part A). Synthetic
@@ -24,7 +26,7 @@
 
 Prior work and the novelty argument are in
 [`docs/LITERATURE.md`](docs/LITERATURE.md). Every research choice is
-dated in [`DECISIONS.md`](DECISIONS.md); the scope actually run is D9.
+dated in [`DECISIONS.md`](DECISIONS.md); the scope actually run is D9, with the review fixes in D10.
 
 **Scope and honesty notes.**
 - Johansen and dBH were planned (D8) but not run (D9).
@@ -55,12 +57,13 @@ panels per scenario):
   exactly that.
 - **Fat tails, volatility clustering and calm/stressed regimes** (median
   kurtosis 12 against 14 in the real data): **BH's realised FDR is
-  43–50%, four to five times the target**, even with no true pairs at all.
+  43–52% (95% CI ±5–7 points), four to five times the target**, even with
+  no true pairs at all.
   This doesn't come from shared legs. It comes from heteroskedasticity
   distorting the test far out in the tail, where BH sets its threshold.
-- **More lags don't fix it.** With 10 ADF lags, BH is still at 26–35%
+- **More lags don't fix it.** With 10 ADF lags, BH is still at 27–35%
   under fat tails, and its power falls to 2–8% of true pairs. BY (valid
-  under any dependence) is closer but still exceeds its target: 14–19%.
+  under any dependence) is closer but still exceeds its target: 14–20%.
 - **Sanity checks passed first:** on independent Gaussian random walks,
   uncorrected Engle–Granger selects 5.1% of pairs, and BH selects anything
   in 8% of panels (target ≤ 10%).
@@ -82,7 +85,9 @@ not opened) and compared with the simulated null with *no* true pairs:
 - Judged against a Gaussian null, 48 selections per window would look
   like overwhelming evidence of real pairs. Judged against a null with
   the real data's tails, they are fewer than pure noise produces on
-  average (63), and 14% of null panels select at least as many. **The apparent significance of a
+  average (63), and 14% of null panels select at least as many. Their
+  survival rate is no different from the null's (binomial test,
+  p = 1.0). **The apparent significance of a
   pair screen depends on the null's tails, not on the pairs.**
 - About 1.1 Sharpe of in-sample performance is what selection alone
   delivers, with or without true pairs. Net of costs the baseline loses
@@ -101,10 +106,13 @@ pure noise.
 
 **Caveats.**
 - The null's tails are calibrated, not real. A different volatility
-  model would move the 43–50% figure, though not the Gaussian-vs-fat-tail
-  gap.
-- Out-of-sample survival uses a 126-day ADF test with low power: even
-  true pairs survive only 20–50% of the time.
+  model would move the 43–52% figure, though not the Gaussian-vs-fat-tail
+  gap. The null is calibrated on all pre-holdout data, which is fine for
+  a null but means early windows are compared with a null fitted partly
+  on later data.
+- Out-of-sample survival uses a 126-day ADF test with low power: true
+  pairs picked by BH survive 37% of the time (21% when half of them
+  break after selection), false ones 9–10%.
 - One test direction per pair (alphabetical).
 - Survivorship bias in the universe (see Limitations).
 
